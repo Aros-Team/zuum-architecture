@@ -1,0 +1,14 @@
+schema_version: "1.0"
+layers:
+  - id: domain
+    name: Domain
+    order: 1
+    description: Business rules and core concepts.
+  - id: application
+    name: Application
+    order: 2
+    description: Use cases and orchestration.
+  - id: infrastructure
+    name: Infrastructure
+    order: 3
+    description: Delivery mechanisms and external adapters.

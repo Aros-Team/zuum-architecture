@@ -1,0 +1,18 @@
+\chapter{Architecture Decisions}\label{ch:adrs}
+
+Architecture decisions with significant impact are recorded as architecture decision
+records (ADRs), following the practice described by Nygard \cite{nygard2011} and the
+MADR template structure \cite{madr}. The decisions directory holds one Markdown file
+per decision. Each record captures its status, dates, decision owner, concerns and
+affected architecture elements, together with the context, problem, decision,
+considered alternatives, consequences, derived rules or constraints and related
+references.
+
+Table~\ref{tab:adr-index} indexes the decision records found in the decisions
+directory. The template file is excluded from the rendered records. Each record is
+rendered below from its Markdown source; the Markdown file remains the authoritative
+record and linked policy rule IDs are defined in Chapter~\ref{ch:policies}.
+Decisions in proposed or superseded states are shown with their declared status so
+that the decision history remains visible.
+
+\input{generated/adrs.tex}

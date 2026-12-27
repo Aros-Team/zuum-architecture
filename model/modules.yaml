@@ -1,0 +1,32 @@
+schema_version: "1.0"
+modules:
+  - id: catalog
+    name: Catalog
+    layer: domain
+    description: Products, prices and stock rules.
+    responsibilities: [catalogue, pricing, stock-rules]
+  - id: orders
+    name: Orders
+    layer: application
+    description: Order intake, validation and orchestration.
+    responsibilities: [order-intake, order-validation]
+  - id: billing
+    name: Billing
+    layer: application
+    description: Invoices and payment reconciliation.
+    responsibilities: [invoicing, reconciliation]
+  - id: notifications
+    name: Notifications
+    layer: infrastructure
+    description: Sends email and operational notifications.
+    responsibilities: [email-delivery]
+relations:
+  - from: orders
+    to: catalog
+    type: depends_on
+  - from: orders
+    to: billing
+    type: depends_on
+  - from: billing
+    to: catalog
+    type: depends_on

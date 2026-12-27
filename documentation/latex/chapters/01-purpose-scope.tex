@@ -1,0 +1,79 @@
+\chapter{Purpose, Scope and Document Control}\label{ch:purpose}
+
+\section{Purpose}
+
+This document describes the architecture of \ArchSystemName{} (\texttt{\ArchSystemId}).
+It is generated from the structured architecture model stored as YAML alongside this
+document. The model is the source of truth; the PDF is a presentation view intended
+for architecture review, onboarding, traceability and release records.
+
+The description follows the vocabulary of ISO/IEC/IEEE 42010:2022
+\cite{iso42010} --- stakeholders, concerns, context, views, correspondences and
+rationale --- in a lightweight, tool-friendly form. It does not claim formal
+certification or full conformance with that standard. C4 \cite{c4model} and arc42
+\cite{arc42} are used as notation and checklist references, while
+ISO/IEC 25010:2023 \cite{iso25010} and IEEE 1016-2009 \cite{ieee1016} inform the
+treatment of quality concerns and design descriptions.
+
+\section{Scope and Audience}
+
+The document covers the system context, modules and their relations, architectural
+layers, interface references, deployment and infrastructure references, verifiable
+policy rules and architecture decision records (ADRs). Detailed interface contract
+bodies, Terraform resource definitions, source code and software design descriptions
+for individual modules remain in their own repositories or files and are only
+referenced here.
+
+The intended audience includes architects, developers, reviewers, operators and
+other stakeholders who need a consistent overview of the system boundaries, the
+structure of its modules, the constraints placed on them and the decisions behind
+them.
+
+\section{Document Control}
+
+Table~\ref{tab:document-control} records the identity and provenance of this
+rendered document. The architecture specification version comes from
+\texttt{architecture.yaml}; the generation date is rendered in UTC and can be made
+reproducible in CI with \texttt{SOURCE\_DATE\_EPOCH} or \texttt{ARCH\_DOCS\_DATE}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries\color{archnavy}}p{4.9cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Document title & Software Architecture Description \\
+System & \ArchSystemName{} (\texttt{\ArchSystemId}) \\
+Specification version & \ArchSpecVersion \\
+Generation date (UTC) & \ArchBuildDate \\
+Document status & Generated from the YAML architecture model \\
+Generator & \texttt{scripts/build\_docs.py} with LuaLaTeX, \texttt{latexmk} and \texttt{biber} \\
+Primary source of truth & \texttt{architecture.yaml} and the model files it references \\
+\bottomrule
+\end{tabularx}
+\caption{Document control and provenance information.}
+\label{tab:document-control}
+\end{table}
+
+\section{Model Inventory}
+
+Table~\ref{tab:model-inventory} summarises the model files referenced by
+\texttt{architecture.yaml}, their schema versions and what they declare. The
+inventory is generated at build time so that it cannot drift from the repository
+layout.
+
+\input{generated/model.tex}
+
+\section{How to Read This Document}
+
+Chapters~\ref{ch:context} to~\ref{ch:policies} present the architecture views
+derived from the model: context and stakeholders, modules and relations, layers,
+interface references, deployment references and verification rules.
+Chapter~\ref{ch:adrs} renders the architecture decision records, and
+Chapter~\ref{ch:glossary} provides the glossary, known limitations and references.
+Identifiers such as module, layer, interface and rule IDs are stable model keys and
+are used consistently across tables, diagrams, policies and annotations.
+
+Generated tables and figures are marked by their source model file in the caption.
+Cross-references point back to the relevant table or figure; every rendered section
+can be traced to an entry in the YAML model.

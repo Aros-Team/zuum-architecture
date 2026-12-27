@@ -1,0 +1,55 @@
+name: Build architecture documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python -m pip install pyyaml
+
+      - name: Install LuaLaTeX toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            latexmk \
+            biber \
+            texlive-luatex \
+            texlive-bibtex-extra \
+            texlive-latex-extra \
+            texlive-pictures \
+            texlive-plain-generic \
+            texlive-lang-spanish \
+            texlive-fonts-recommended \
+            lmodern \
+            fonts-lmodern \
+            fonts-texgyre
+
+      - name: Build PDF
+        run: python scripts/build_docs.py
+
+      - name: Check PDF output
+        run: test -s documentation/latex/build/architecture.pdf
+
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: architecture-pdf
+          path: documentation/latex/build/architecture.pdf
+          if-no-files-found: error

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aros-team.github.io/architecture-template/schemas/interfaces.schema.json",
+  "title": "Interfaces model",
+  "type": "object",
+  "required": ["schema_version", "interfaces"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "name": {"type": "string", "minLength": 1},
+          "type": {"enum": ["openapi", "asyncapi", "grpc", "other"]},
+          "source": {"type": "string", "minLength": 1},
+          "description": {"type": "string"},
+          "provider": {"$ref": "#/$defs/id"},
+          "consumers": {"type": "array", "items": {"$ref": "#/$defs/id"}}
+        }
+      }
+    }
+  },
+  "$defs": {"id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}}
+}

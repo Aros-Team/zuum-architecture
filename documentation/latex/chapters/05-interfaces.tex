@@ -1,0 +1,30 @@
+\chapter{Interfaces and Source-of-Truth References}\label{ch:interfaces}
+
+An interface entry in the model is a reference, not a copy. It records the
+interface identifier, type, provider, consumers and a path or location that points to
+the authoritative contract, such as an OpenAPI or AsyncAPI document, a protocol
+definition or another specification. Table~\ref{tab:interfaces} summarises the
+declared interfaces and Table~\ref{tab:interface-sources} lists their sources of
+truth and whether each source was found in the repository at build time.
+
+Keeping contract bodies out of the architecture model avoids duplication and stale
+specifications. Reviewers should follow the listed source pointers for payloads,
+operations and error semantics; this document deliberately does not reproduce them.
+
+\input{generated/interfaces.tex}
+
+\section{Code and Model Identification Conventions}
+
+Verification tools need to connect physical source files and imports to model
+identifiers. The optional \texttt{identification.yaml} model file declares path
+patterns, import prefixes and exclusions that map files and imports to module and
+layer IDs. When an identification convention or a source annotation cannot map an
+element with confidence, verification must report the rule as
+\texttt{NOT\_VERIFIABLE} instead of assuming compliance.
+
+Excluded path patterns and any declared module and layer conventions are rendered in
+the following fragment. If no identification model is declared, the tables are
+empty and identification relies on supported source annotations or is reported as
+not verifiable.
+
+\input{generated/identification.tex}

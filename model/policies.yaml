@@ -1,0 +1,51 @@
+schema_version: "1.0"
+rules:
+  - id: EXAMPLE-ARCH-001
+    title: Orders must not depend on Notifications
+    description: The application layer must not import infrastructure delivery modules directly.
+    severity: error
+    verification:
+      strategy: static-analysis
+      inspector: module-dependencies
+      params:
+        forbidden:
+          - from: orders
+            to: notifications
+  - id: EXAMPLE-ARCH-002
+    title: Orders module boundaries are covered by an annotated architectural test
+    description: At least one automated test must be annotated with @architecture-rule EXAMPLE-ARCH-002 and pass.
+    severity: error
+    verification:
+      strategy: test-annotation
+      required: true
+  - id: EXAMPLE-ARCH-003
+    title: Domain layer must not depend on application or infrastructure layers
+    severity: error
+    verification:
+      strategy: static-analysis
+      inspector: layers
+      params:
+        forbidden:
+          - from_layer: domain
+            to_layer: application
+          - from_layer: domain
+            to_layer: infrastructure
+  - id: EXAMPLE-ARCH-004
+    title: Infrastructure must not provision the example forbidden resource type
+    severity: error
+    verification:
+      strategy: static-analysis
+      inspector: terraform
+      params:
+        forbidden_resource_types:
+          - example_forbidden_resource
+  - id: EXAMPLE-ARCH-005
+    title: Local-first data ownership decision is accepted
+    description: ADR-0001 must exist and be accepted.
+    severity: warning
+    verification:
+      strategy: adr
+      inspector: adr
+      params:
+        decision: ADR-0001
+        required_status: Aceptado

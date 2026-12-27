@@ -1,0 +1,30 @@
+\chapter{Stakeholders, Concerns and System Context}\label{ch:context}
+
+\section{Stakeholders and Concerns}
+
+ISO/IEC/IEEE 42010:2022 frames architecture as a response to the concerns of
+stakeholders \cite{iso42010}. In this template, the actors declared in the system
+context are treated as the primary stakeholders: their descriptions capture what
+matters to them when interacting with the system. External systems at the context
+boundary represent integration counterparts and boundary concerns rather than
+internal modules.
+
+Table~\ref{tab:actors} is generated directly from the system context model. The
+stakeholders listed there, together with the external systems in
+Table~\ref{tab:external-systems}, define who the architecture serves and where its
+responsibility ends. Additional concerns such as quality attributes or compliance
+obligations can be expressed as policy rules (Chapter~\ref{ch:policies}) and
+architecture decisions (Chapter~\ref{ch:adrs}) without changing this chapter.
+
+\section{System Context and Boundaries}
+
+The system identity in Table~\ref{tab:system-identity} is the anchor for every
+other view: module, layer, interface, deployment and policy entries refer to the
+same system identifier and specification version. Elements outside the context
+boundary are not modelled as internal modules. Where interaction with an external
+system is material, it appears as an interface reference
+(Chapter~\ref{ch:interfaces}), a deployment component
+(Chapter~\ref{ch:deployment}) or a verification rule
+(Chapter~\ref{ch:policies}).
+
+\input{generated/system.tex}

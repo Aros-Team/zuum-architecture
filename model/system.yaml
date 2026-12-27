@@ -1,0 +1,19 @@
+schema_version: "1.0"
+id: inventory-platform
+name: Example Inventory Platform
+description: Fictional inventory and ordering platform used to demonstrate the template.
+context:
+  actors:
+    - id: warehouse-operator
+      name: Warehouse operator
+      description: Manages stock and order fulfilment.
+    - id: customer
+      name: Customer
+      description: Browses the catalogue and places orders.
+  external_systems:
+    - id: payment-gateway
+      name: Payment gateway
+      description: Processes customer payments.
+    - id: email-service
+      name: Email service
+      description: Sends order notifications.

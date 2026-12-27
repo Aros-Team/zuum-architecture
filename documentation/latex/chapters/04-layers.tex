@@ -1,0 +1,15 @@
+\chapter{Architectural Layers}\label{ch:layers}
+
+Architectural layers group modules into coarse strata and give the diagram and the
+policies a shared vocabulary. Table~\ref{tab:layers} lists the declared layers in
+ascending order, from the most foundational layer to the outermost one, together
+with the modules assigned to each layer. Modules that do not reference a declared
+layer are reported explicitly as unassigned.
+
+Layer definitions describe structure only. Allowed and forbidden dependencies
+between layers are intentionally kept out of \texttt{model/layers.yaml} and expressed
+as verifiable policy rules instead (Chapter~\ref{ch:policies},
+Table~\ref{tab:policies}). Figure~\ref{fig:module-diagram} shows the same layer
+grouping visually and places each declared relation on top of it.
+
+\input{generated/layers.tex}

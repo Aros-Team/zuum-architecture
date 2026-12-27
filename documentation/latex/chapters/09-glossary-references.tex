@@ -1,0 +1,56 @@
+\chapter{Glossary, Limitations and References}\label{ch:glossary}
+
+\section{Glossary}
+
+Table~\ref{tab:glossary} defines the vocabulary used throughout this document.
+Terms are aligned with ISO/IEC/IEEE 42010:2022 where applicable
+\cite{iso42010}, without implying formal conformance.
+
+\begin{longtable}{@{}L{0.24}L{0.76}@{}}
+\caption{Glossary of architecture terms used in this document.}\label{tab:glossary}\\
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\small\itshape Table~\ref{tab:glossary} (continued)}\\
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r@{}}{\small\itshape Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Actor & A person or role interacting with the system from its context; treated as a primary stakeholder in this template. \\
+ADR & Architecture decision record: a short document capturing one significant decision, its context, alternatives and consequences. \\
+Concern & A matter of interest or importance to one or more stakeholders that the architecture must address. \\
+Deployment component & A deployable or runnable unit mapped to the module it realizes and to the environments where it operates. \\
+Interface & A contract exposed or consumed by modules; the model stores a reference to the contract's source of truth rather than its contents. \\
+Layer & A named, ordered group of modules used to describe structure and express dependency constraints. \\
+Module & A unit of responsibility with a stable identifier, a layer assignment, a description and declared responsibilities. \\
+Policy rule & A verifiable architectural constraint with an identifier, severity and a verification strategy, inspector and parameters. \\
+Source of truth & The authoritative artifact for a piece of information: the YAML model for structure, contract files for interfaces and Terraform files for infrastructure. \\
+Specification version & The semantic version declared in \texttt{architecture.yaml} that identifies the model format and content baseline. \\
+Stakeholder & A person, role or organization with concerns about the architecture; derived in this document from the actors in the system context. \\
+\texttt{NOT\_VERIFIABLE} & Verifier status for a rule that could not be evaluated with sufficient evidence; never equivalent to \texttt{PASS}. \\
+\end{longtable}
+
+\section{Limitations}
+
+\begin{itemize}
+  \item This PDF is a generated view. Correct the YAML model, Markdown ADRs or source contracts and rebuild; edits to files under \texttt{generated/} are overwritten.
+  \item Contract bodies, Terraform resources and source code are referenced, not copied. The referenced files remain authoritative even if they change after this document is built.
+  \item Verification results are produced externally and are not embedded in this document. Policies describe what must be verified, not whether the current codebase passes.
+  \item ADR rendering supports a practical Markdown subset: headings, paragraphs, bullet and numbered lists, bold text, inline code, simple links and fenced code blocks. Complex Markdown extensions are rendered as plain text.
+  \item Diagrams use a deterministic layered layout. Very large models are scaled to fit the page and may be easier to read in the editable source fragments or in tooling built on the same model.
+  \item ISO/IEC/IEEE 42010:2022 concepts are used as an organizing vocabulary. This template does not claim certification or complete conformance.
+\end{itemize}
+
+\section{References}
+
+The document structure is informed by ISO/IEC/IEEE 42010:2022 \cite{iso42010},
+ISO/IEC 25010:2023 \cite{iso25010}, IEEE 1016-2009 \cite{ieee1016}, the C4 model
+\cite{c4model}, arc42 \cite{arc42}, Nygard's decision-record practice
+\cite{nygard2011} and the MADR template \cite{madr}. Full bibliographic details are
+listed in the References section at the end of this document.

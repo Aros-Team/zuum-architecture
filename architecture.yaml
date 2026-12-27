@@ -1,0 +1,13 @@
+spec_version: "1.0.0"
+name: "Example Inventory Platform"
+description: "Minimal fictional architecture used as the starting example for this template."
+model:
+  system: model/system.yaml
+  modules: model/modules.yaml
+  layers: model/layers.yaml
+  interfaces: model/interfaces.yaml
+  deployment: model/deployment.yaml
+  policies: model/policies.yaml
+  identification: model/identification.yaml
+decisions:
+  directory: decisions

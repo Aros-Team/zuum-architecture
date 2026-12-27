@@ -1,0 +1,74 @@
+name: Attach PDF to release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (for example v0.1.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish-pdf:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python -m pip install pyyaml
+
+      - name: Install LuaLaTeX toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            latexmk \
+            biber \
+            texlive-luatex \
+            texlive-bibtex-extra \
+            texlive-latex-extra \
+            texlive-pictures \
+            texlive-plain-generic \
+            texlive-lang-spanish \
+            texlive-fonts-recommended \
+            lmodern \
+            fonts-lmodern \
+            fonts-texgyre
+
+      - name: Build PDF
+        run: python scripts/build_docs.py
+
+      - name: Prepare release assets
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          test -s documentation/latex/build/architecture.pdf
+          assets="${RUNNER_TEMP}/release-assets"
+          mkdir -p "${assets}"
+          cp documentation/latex/build/architecture.pdf "${assets}/architecture.pdf"
+          cp documentation/latex/build/architecture.pdf "${assets}/architecture-${TAG}.pdf"
+          echo "ASSETS=${assets}" >> "${GITHUB_ENV}"
+
+      - name: Upload assets to GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          gh release upload "${TAG}" \
+            "${ASSETS}/architecture.pdf" \
+            "${ASSETS}/architecture-${TAG}.pdf" \
+            --clobber

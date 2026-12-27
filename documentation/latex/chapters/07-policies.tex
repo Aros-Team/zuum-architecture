@@ -1,0 +1,36 @@
+\chapter{Policies and Verification Rules}\label{ch:policies}
+
+Policy rules turn architectural expectations into verifiable constraints. Each rule
+has a stable identifier, a title, an optional description, a severity and a
+verification definition that selects a strategy, an inspector and parameters.
+Table~\ref{tab:policies} summarises the declared rules and
+Table~\ref{tab:policy-params} renders their descriptions and parameters, including
+forbidden module or layer dependencies, forbidden Terraform resource types, ADR
+requirements and annotated test obligations.
+
+Rules are evaluated by an external architecture verifier against a target codebase;
+this document records the rules themselves, not their latest execution results.
+Policy IDs are referenced from architecture decision records, source annotations and
+verification reports, so they are stable keys rather than prose labels.
+
+\input{generated/policies.tex}
+
+\section{Verification Model and Gate Semantics}
+
+A verifier reports one status per rule: \texttt{PASS} and \texttt{FAIL} for
+evaluated constraints, \texttt{WARNING} for non-blocking findings,
+\texttt{NOT\_VERIFIABLE} when evidence is missing or ambiguous and
+\texttt{SKIPPED} when a rule is not applicable or an inspector is not implemented.
+Missing evidence is never treated as \texttt{PASS}.
+Configuration and evidence problems, such as malformed source annotations, unknown
+rules or conflicting element identification, are reported as diagnostics separate
+from architectural failures.
+
+Rules with severity \texttt{error} and \texttt{warning} can drive a quality gate;
+\texttt{info} rules are informational. Supported verification strategies include
+static analysis of module dependencies, layer dependencies and Terraform resource
+types, checks over ADR metadata and sections, and correlation of annotated tests
+with executed test reports. Rules requesting an unimplemented inspector are reported
+as \texttt{SKIPPED} or \texttt{NOT\_VERIFIABLE} with a clear message rather than a
+fabricated result. Annotation syntax and framework-specific adapter details are
+documented alongside the model format.

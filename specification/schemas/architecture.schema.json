@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aros-team.github.io/architecture-template/schemas/architecture.schema.json",
+  "title": "Architecture manifest",
+  "type": "object",
+  "required": ["spec_version", "name", "model"],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "name": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "model": {
+      "type": "object",
+      "required": ["system", "modules", "layers", "interfaces", "deployment", "policies"],
+      "additionalProperties": false,
+      "properties": {
+        "system": {"type": "string", "minLength": 1},
+        "modules": {"type": "string", "minLength": 1},
+        "layers": {"type": "string", "minLength": 1},
+        "interfaces": {"type": "string", "minLength": 1},
+        "deployment": {"type": "string", "minLength": 1},
+        "policies": {"type": "string", "minLength": 1},
+        "identification": {"type": "string", "minLength": 1}
+      }
+    },
+    "decisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"directory": {"type": "string", "minLength": 1}}
+    }
+  }
+}

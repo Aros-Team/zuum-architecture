@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aros-team.github.io/architecture-template/schemas/identification.schema.json",
+  "title": "Identification conventions model",
+  "type": "object",
+  "required": ["schema_version"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "exclude": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "modules": {"$ref": "#/$defs/mapping"},
+    "layers": {"$ref": "#/$defs/mapping"}
+  },
+  "$defs": {
+    "mapping": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9-]*$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "paths": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "import_prefixes": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    }
+  }
+}

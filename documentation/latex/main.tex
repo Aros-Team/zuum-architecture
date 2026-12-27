@@ -1,0 +1,185 @@
+% Software Architecture Description -- template main document.
+% Compile from this directory with:
+%   latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=build main.tex
+% or from the repository root with:
+%   python scripts/build_docs.py
+% The YAML architecture model is the source of truth; fragments under
+% generated/ are produced by scripts/build_docs.py and must not be edited.
+
+\documentclass[11pt,a4paper]{report}
+
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}[Ligatures=TeX]
+\setsansfont{Latin Modern Sans}[Ligatures=TeX]
+\setmonofont{Latin Modern Mono}
+
+\usepackage[a4paper,margin=2.5cm,headheight=14.5pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,backgrounds}
+\usepackage{adjustbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\usepackage{csquotes}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{references.bib}
+
+% Document metadata macros generated from architecture.yaml and model/system.yaml.
+\input{generated/metadata.tex}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=archnavy,
+  citecolor=archteal,
+  urlcolor=archteal,
+  linktoc=all,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdftitle={Software Architecture Description -- \ArchSystemName},
+  pdfsubject={Architecture description generated from the structured architecture model},
+  pdfcreator={Architecture documentation pipeline (LuaLaTeX)}
+]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Visual identity (generic, brand-neutral)
+% ---------------------------------------------------------------------------
+\definecolor{archnavy}{HTML}{1F3A5F}
+\definecolor{archteal}{HTML}{2A7F8F}
+\definecolor{archgray}{HTML}{5B6770}
+\definecolor{archrule}{HTML}{D9E1E8}
+
+% ---------------------------------------------------------------------------
+% Page layout and typography
+% ---------------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.12}
+
+% Wrapping ragged-right table column: width is a fraction of \linewidth minus
+% column padding, so generated tables always fit the text block.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{\dimexpr #1\linewidth-2\tabcolsep\relax}}
+
+\titlespacing*{\chapter}{0pt}{8pt}{26pt}
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\bfseries\color{archnavy}}
+  {\raggedright\large\MakeUppercase{\chaptertitlename}~\thechapter}
+  {6pt}
+  {\raggedright\Huge}
+  [\vspace{6pt}{\color{archrule}\titlerule[1.2pt]}]
+\titleformat{\section}
+  {\normalfont\sffamily\Large\bfseries\color{archnavy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\sffamily\large\bfseries\color{archnavy}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}
+  {\normalfont\sffamily\normalsize\bfseries\color{archnavy}}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.7em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.25em}{0.5em}
+\titlespacing*{\subsubsection}{0pt}{1.0em}{0.4em}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=archnavy},
+  labelsep=period,
+  skip=6pt
+}
+\setlist[itemize]{topsep=0.3em,itemsep=0.15em,leftmargin=1.4em}
+\setlist[enumerate]{topsep=0.3em,itemsep=0.15em,leftmargin=1.6em}
+
+% Running headers and footers.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{archgray}\ArchSystemName}
+\fancyhead[R]{\small\sffamily\color{archgray}Software Architecture Description}
+\fancyfoot[C]{\small\sffamily\color{archgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{archrule}\hrule height \headrulewidth width \headwidth}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\sffamily\color{archgray}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\headrule}{}%
+}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% Cover page
+% ---------------------------------------------------------------------------
+\pagenumbering{Alph}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[archnavy] (current page.north west) rectangle ([yshift=-4.7cm]current page.north east);
+  \fill[archteal] ([yshift=-4.7cm]current page.north west) rectangle ([yshift=-4.88cm]current page.north east);
+  \node[anchor=west, text=white, font=\sffamily\bfseries\large]
+    at ([xshift=2.5cm,yshift=-1.9cm]current page.north west)
+    {SOFTWARE ARCHITECTURE DESCRIPTION};
+  \node[anchor=west, text=white!88!archnavy, font=\sffamily\small]
+    at ([xshift=2.5cm,yshift=-2.7cm]current page.north west)
+    {Generated from the structured architecture model};
+\end{tikzpicture}
+
+\vspace*{5.4cm}
+
+{\sffamily\Huge\bfseries\color{archnavy} \ArchSystemName\par}
+\vspace{0.45cm}
+{\sffamily\Large\color{archgray} \ArchDescription\par}
+
+\vspace{1.6cm}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}>{\sffamily\color{archgray}}p{5.1cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Document & Software Architecture Description \\
+System identifier & \texttt{\ArchSystemId} \\
+Architecture spec version & \ArchSpecVersion \\
+Generation date (UTC) & \ArchBuildDate \\
+Status & Generated document; the YAML model is the source of truth \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\vfill
+
+{\small\color{archgray}
+\noindent This document is a rendered view of \texttt{architecture.yaml} and the model files it references. Edit the model and rebuild; do not edit generated fragments by hand.\par}
+
+\end{titlepage}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoftables
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/01-purpose-scope.tex}
+\input{chapters/02-stakeholders-context.tex}
+\input{chapters/03-modules.tex}
+\input{chapters/04-layers.tex}
+\input{chapters/05-interfaces.tex}
+\input{chapters/06-deployment.tex}
+\input{chapters/07-policies.tex}
+\input{chapters/08-decisions.tex}
+\input{chapters/09-glossary-references.tex}
+
+\printbibliography[heading=bibintoc,title={References}]
+
+\end{document}

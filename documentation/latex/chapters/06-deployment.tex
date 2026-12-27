@@ -1,0 +1,15 @@
+\chapter{Deployment and Infrastructure References}\label{ch:deployment}
+
+The deployment view maps the logical architecture to environments, deployment
+components and infrastructure code. Table~\ref{tab:environments} lists the declared
+environments, Table~\ref{tab:deployment-components} lists deployment components and
+the module each component realizes, and Table~\ref{tab:terraform-refs} lists the
+Terraform paths referenced by the model.
+
+Infrastructure definitions are not duplicated here. Terraform files remain the
+source of truth for resources, modules and provider configuration; the architecture
+model only points to the relevant paths and states which environment or component
+they support. Availability of each referenced path is checked when this document is
+built so that broken references are visible early.
+
+\input{generated/deployment.tex}
