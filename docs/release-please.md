@@ -11,9 +11,9 @@ to published releases.
 | `release-please-config.json` | Release Please configuration: `release-type: simple`, package `zuum-architecture`, `bump-minor-pre-major: true`, `include-component-in-tag: false`, changelog path `CHANGELOG.md`. |
 | `.release-please-manifest.json` | Current released version for the root package (`0.1.0`). |
 | `version.txt` | Version file updated by the `simple` release type; starts at `0.1.0`. |
-| `.github/workflows/release-please.yml` | Runs Release Please on pushes to `main` (and `workflow_dispatch`). |
+| `.github/workflows/release-please.yml` | Runs Release Please on pushes to `main` (and `workflow_dispatch`), and when a release is created builds/uploads the PDF assets in the same workflow run. |
 | `.github/workflows/docs.yml` | Builds `documentation/latex/build/architecture.pdf` on pushes and pull requests and uploads it as an artifact. |
-| `.github/workflows/release-assets.yml` | On `release: [published]` (or manual dispatch with a tag), builds the PDF from the release tag and uploads it to the GitHub Release. |
+| `.github/workflows/release-assets.yml` | Manual recovery workflow (workflow_dispatch with a tag) to rebuild and re-upload PDF assets for an existing release. |
 
 ## How Release Please works here
 
@@ -58,49 +58,38 @@ Repository settings:
   (or use a token/app that can). Do not let the action push directly to a
   protected branch.
 
-### Token choice and the release event caveat
+### Automatic PDF assets and token choice
 
-`release-please.yml` uses:
+`release-please.yml` publishes the PDF assets **in the same workflow run** that
+creates the release:
 
-```yaml
-token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
-```
+1. the `release-please` job runs `googleapis/release-please-action@v4` and
+   exposes `release_created` and `tag_name` as job outputs;
+2. the `publish-pdf` job runs only when `release_created == 'true'`, checks out
+   that tag, installs Python/PyYAML and LuaLaTeX, runs
+   `python scripts/build_docs.py`, copies `architecture.pdf` and
+   `architecture-<tag>.pdf`, and uploads both to the release with
+   `gh release upload --clobber`;
+3. it uses the built-in `GITHUB_TOKEN` with job-level `contents: write`, so it
+   does not depend on the release event triggering another workflow.
 
-`RELEASE_PLEASE_TOKEN` is optional. Set it to a fine-grained personal access
-token or a GitHub App installation token with read/write access to repository
-contents and pull requests if you need any of:
+`RELEASE_PLEASE_TOKEN` remains optional and is only needed for stricter branch
+protection or organization policies; it is not required for PDF assets to be
+attached.
 
-- releases created by Release Please to trigger the `release: published`
-  workflow `release-assets.yml` automatically;
-- releases from a protected branch or stricter org policy.
-
-Why: GitHub does not start new workflow runs from events created with the
-default `GITHUB_TOKEN` (to prevent recursive workflows). A GitHub Release
-created by `release-please-action` using `GITHUB_TOKEN` therefore does **not**
-trigger `release-assets.yml`. Using `RELEASE_PLEASE_TOKEN` (or a GitHub App
-token) makes the release event start `release-assets.yml`. The upload step in
-`release-assets.yml` still uses the built-in `GITHUB_TOKEN` with job-level
-`contents: write`, which is sufficient for `gh release upload`.
-
-If you do not configure a PAT, you can still attach the PDF after a release:
-run the **Attach PDF to release** workflow manually with the release tag:
+`release-assets.yml` remains as a manual recovery workflow for existing releases:
 
 ```bash
 gh workflow run release-assets.yml -f tag=v0.2.0
 ```
 
-Or upload locally built PDFs:
-
-```bash
-gh release upload v0.2.0 architecture.pdf architecture-v0.2.0.pdf --clobber
-```
-
 ## PDF release assets
 
-`release-assets.yml`:
+The `publish-pdf` job in `release-please.yml` (and the manual recovery
+workflow `release-assets.yml`):
 
-1. checks out the release tag (`github.event.release.tag_name` or the manual
-   `tag` input);
+1. checks out the release tag (`needs.release-please.outputs.tag_name` or the
+   manual `tag` input);
 2. installs Python with `pyyaml` and the LuaLaTeX toolchain
    (`latexmk`, `texlive-luatex`, `texlive-latex-extra`,
    `texlive-lang-spanish`, `texlive-fonts-recommended`, `fonts-texgyre`);
