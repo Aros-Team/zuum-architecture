@@ -1,30 +1,31 @@
-\chapter{Stakeholders, Concerns and System Context}\label{ch:context}
+\chapter{Interesados, preocupaciones y contexto del sistema}\label{ch:context}
 
-\section{Stakeholders and Concerns}
+\section{Interesados y preocupaciones}
 
-ISO/IEC/IEEE 42010:2022 frames architecture as a response to the concerns of
-stakeholders \cite{iso42010}. In this template, the actors declared in the system
-context are treated as the primary stakeholders: their descriptions capture what
-matters to them when interacting with the system. External systems at the context
-boundary represent integration counterparts and boundary concerns rather than
-internal modules.
+ISO/IEC/IEEE 42010:2022 entiende la arquitectura como respuesta a las preocupaciones
+de los interesados \cite{iso42010}. En esta plantilla, los actores declarados en el
+contexto del sistema se tratan como los interesados principales: sus descripciones
+capturan lo que les importa al interactuar con el sistema. Los sistemas externos en
+la frontera de contexto representan contrapartes de integración y preocupaciones de
+frontera, no módulos internos.
 
-Table~\ref{tab:actors} is generated directly from the system context model. The
-stakeholders listed there, together with the external systems in
-Table~\ref{tab:external-systems}, define who the architecture serves and where its
-responsibility ends. Additional concerns such as quality attributes or compliance
-obligations can be expressed as policy rules (Chapter~\ref{ch:policies}) and
-architecture decisions (Chapter~\ref{ch:adrs}) without changing this chapter.
+La tabla~\ref{tab:actors} se genera directamente a partir del modelo de contexto
+del sistema. Los interesados allí listados, junto con los sistemas externos de la
+tabla~\ref{tab:external-systems}, definen a quién sirve la arquitectura y dónde
+termina su responsabilidad. Preocupaciones adicionales, como atributos de calidad u
+obligaciones de cumplimiento, pueden expresarse como reglas de política
+(capítulo~\ref{ch:policies}) y decisiones de arquitectura
+(capítulo~\ref{ch:adrs}) sin modificar este capítulo.
 
-\section{System Context and Boundaries}
+\section{Contexto y fronteras del sistema}
 
-The system identity in Table~\ref{tab:system-identity} is the anchor for every
-other view: module, layer, interface, deployment and policy entries refer to the
-same system identifier and specification version. Elements outside the context
-boundary are not modelled as internal modules. Where interaction with an external
-system is material, it appears as an interface reference
-(Chapter~\ref{ch:interfaces}), a deployment component
-(Chapter~\ref{ch:deployment}) or a verification rule
-(Chapter~\ref{ch:policies}).
+La identidad del sistema en la tabla~\ref{tab:system-identity} es el ancla de las
+demás vistas: las entradas de módulos, capas, interfaces, despliegue y políticas se
+refieren al mismo identificador de sistema y versión de especificación. Los
+elementos fuera de la frontera del contexto no se modelan como módulos internos.
+Cuando la interacción con un sistema externo es material, aparece como referencia a
+una interfaz (capítulo~\ref{ch:interfaces}), un componente de despliegue
+(capítulo~\ref{ch:deployment}) o una regla de verificación
+(capítulo~\ref{ch:policies}).
 
 \input{generated/system.tex}

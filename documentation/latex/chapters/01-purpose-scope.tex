@@ -1,79 +1,84 @@
-\chapter{Purpose, Scope and Document Control}\label{ch:purpose}
+\chapter{Propósito, alcance y control del documento}\label{ch:purpose}
 
-\section{Purpose}
+\section{Propósito}
 
-This document describes the architecture of \ArchSystemName{} (\texttt{\ArchSystemId}).
-It is generated from the structured architecture model stored as YAML alongside this
-document. The model is the source of truth; the PDF is a presentation view intended
-for architecture review, onboarding, traceability and release records.
+Este documento describe la arquitectura de \ArchSystemName{} (\texttt{\ArchSystemId}).
+Se genera a partir del modelo arquitectónico estructurado almacenado en YAML junto
+a este documento. El modelo es la fuente de verdad; el PDF es una vista de
+presentación destinada a la revisión de arquitectura, la incorporación de personas
+nuevas, la trazabilidad y los registros de release.
 
-The description follows the vocabulary of ISO/IEC/IEEE 42010:2022
-\cite{iso42010} --- stakeholders, concerns, context, views, correspondences and
-rationale --- in a lightweight, tool-friendly form. It does not claim formal
-certification or full conformance with that standard. C4 \cite{c4model} and arc42
-\cite{arc42} are used as notation and checklist references, while
-ISO/IEC 25010:2023 \cite{iso25010} and IEEE 1016-2009 \cite{ieee1016} inform the
-treatment of quality concerns and design descriptions.
+La descripción sigue el vocabulario de ISO/IEC/IEEE 42010:2022
+\cite{iso42010} ---interesados, preocupaciones, contexto, vistas, correspondencias
+y racional--- en una forma ligera y amigable para herramientas. No se declara
+certificación formal ni conformidad completa con ese estándar. C4 \cite{c4model} y
+arc42 \cite{arc42} se usan como referencia de notación y lista de verificación,
+mientras que ISO/IEC 25010:2023 \cite{iso25010} e IEEE 1016-2009 \cite{ieee1016}
+orientan el tratamiento de las preocupaciones de calidad y las descripciones de
+diseño.
 
-\section{Scope and Audience}
+\section{Alcance y audiencia}
 
-The document covers the system context, modules and their relations, architectural
-layers, interface references, deployment and infrastructure references, verifiable
-policy rules and architecture decision records (ADRs). Detailed interface contract
-bodies, Terraform resource definitions, source code and software design descriptions
-for individual modules remain in their own repositories or files and are only
-referenced here.
+El documento cubre el contexto del sistema, los módulos y sus relaciones, las capas
+arquitectónicas, las referencias a interfaces, las referencias de despliegue e
+infraestructura, las reglas de política verificables y los registros de decisión
+de arquitectura (ADR). Los cuerpos detallados de los contratos de interfaz, las
+definiciones de recursos de Terraform, el código fuente y las descripciones de
+diseño de software de cada módulo permanecen en sus propios repositorios o archivos
+y aquí solo se referencian.
 
-The intended audience includes architects, developers, reviewers, operators and
-other stakeholders who need a consistent overview of the system boundaries, the
-structure of its modules, the constraints placed on them and the decisions behind
-them.
+La audiencia prevista incluye arquitectos, desarrolladores, revisores, operadores y
+otros interesados que necesitan una visión consistente de los límites del sistema,
+la estructura de sus módulos, las restricciones que los afectan y las decisiones
+detrás de ellos.
 
-\section{Document Control}
+\section{Control del documento}
 
-Table~\ref{tab:document-control} records the identity and provenance of this
-rendered document. The architecture specification version comes from
-\texttt{architecture.yaml}; the generation date is rendered in UTC and can be made
-reproducible in CI with \texttt{SOURCE\_DATE\_EPOCH} or \texttt{ARCH\_DOCS\_DATE}.
+La tabla~\ref{tab:document-control} registra la identidad y procedencia de este
+documento renderizado. La versión de la especificación de arquitectura proviene de
+\texttt{architecture.yaml}; la fecha de generación se expresa en UTC y puede
+hacerse reproducible en CI con \texttt{SOURCE\_DATE\_EPOCH} o
+\texttt{ARCH\_DOCS\_DATE}.
 
 \begin{table}[htbp]
 \centering
 \small
 \renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries\color{archnavy}}p{4.9cm} >{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries\color{arosink}}p{4.9cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
-Document title & Software Architecture Description \\
-System & \ArchSystemName{} (\texttt{\ArchSystemId}) \\
-Specification version & \ArchSpecVersion \\
-Generation date (UTC) & \ArchBuildDate \\
-Document status & Generated from the YAML architecture model \\
-Generator & \texttt{scripts/build\_docs.py} with LuaLaTeX, \texttt{latexmk} and \texttt{biber} \\
-Primary source of truth & \texttt{architecture.yaml} and the model files it references \\
+Título del documento & Descripción de Arquitectura \\
+Sistema & \ArchSystemName{} (\texttt{\ArchSystemId}) \\
+Versión de la especificación & \ArchSpecVersion \\
+Fecha de generación (UTC) & \ArchBuildDate \\
+Estado del documento & Generado a partir del modelo YAML de arquitectura \\
+Generador & \texttt{scripts/build\_docs.py} con LuaLaTeX, \texttt{latexmk} y \texttt{biber} \\
+Fuente de verdad principal & \texttt{architecture.yaml} y los archivos de modelo que referencia \\
 \bottomrule
 \end{tabularx}
-\caption{Document control and provenance information.}
+\caption{Control del documento e información de procedencia.}
 \label{tab:document-control}
 \end{table}
 
-\section{Model Inventory}
+\section{Inventario del modelo}
 
-Table~\ref{tab:model-inventory} summarises the model files referenced by
-\texttt{architecture.yaml}, their schema versions and what they declare. The
-inventory is generated at build time so that it cannot drift from the repository
-layout.
+La tabla~\ref{tab:model-inventory} resume los archivos de modelo referenciados por
+\texttt{architecture.yaml}, sus versiones de esquema y lo que declaran. El
+inventario se genera en tiempo de compilación para que no se desvíe de la
+disposición del repositorio.
 
 \input{generated/model.tex}
 
-\section{How to Read This Document}
+\section{Cómo leer este documento}
 
-Chapters~\ref{ch:context} to~\ref{ch:policies} present the architecture views
-derived from the model: context and stakeholders, modules and relations, layers,
-interface references, deployment references and verification rules.
-Chapter~\ref{ch:adrs} renders the architecture decision records, and
-Chapter~\ref{ch:glossary} provides the glossary, known limitations and references.
-Identifiers such as module, layer, interface and rule IDs are stable model keys and
-are used consistently across tables, diagrams, policies and annotations.
+Los capítulos~\ref{ch:context} a~\ref{ch:policies} presentan las vistas de
+arquitectura derivadas del modelo: contexto e interesados, módulos y relaciones,
+capas, referencias a interfaces, referencias de despliegue y reglas de verificación.
+El capítulo~\ref{ch:adrs} renderiza los registros de decisión de arquitectura y el
+capítulo~\ref{ch:glossary} ofrece el glosario, las limitaciones conocidas y las
+referencias. Los identificadores de módulos, capas, interfaces y reglas son claves
+estables del modelo y se usan de forma consistente en tablas, diagramas, políticas
+y anotaciones.
 
-Generated tables and figures are marked by their source model file in the caption.
-Cross-references point back to the relevant table or figure; every rendered section
-can be traced to an entry in the YAML model.
+Las tablas y figuras generadas se identifican con su archivo de modelo de origen en
+el pie. Las referencias cruzadas apuntan a la tabla o figura correspondiente; cada
+sección renderizada puede rastrearse hasta una entrada del modelo YAML.

@@ -1,15 +1,16 @@
-\chapter{Architectural Layers}\label{ch:layers}
+\chapter{Capas arquitectónicas}\label{ch:layers}
 
-Architectural layers group modules into coarse strata and give the diagram and the
-policies a shared vocabulary. Table~\ref{tab:layers} lists the declared layers in
-ascending order, from the most foundational layer to the outermost one, together
-with the modules assigned to each layer. Modules that do not reference a declared
-layer are reported explicitly as unassigned.
+Las capas arquitectónicas agrupan módulos en estratos gruesos y dan al diagrama y a
+las políticas un vocabulario compartido. La tabla~\ref{tab:layers} enumera las capas
+declaradas en orden ascendente, desde la capa más fundamental hasta la más externa,
+junto con los módulos asignados a cada capa. Los módulos que no referencian una capa
+declarada se informan explícitamente como no asignados.
 
-Layer definitions describe structure only. Allowed and forbidden dependencies
-between layers are intentionally kept out of \texttt{model/layers.yaml} and expressed
-as verifiable policy rules instead (Chapter~\ref{ch:policies},
-Table~\ref{tab:policies}). Figure~\ref{fig:module-diagram} shows the same layer
-grouping visually and places each declared relation on top of it.
+Las definiciones de capas describen solo estructura. Las dependencias permitidas y
+prohibidas entre capas se mantienen intencionalmente fuera de
+\texttt{model/layers.yaml} y se expresan como reglas de política verificables
+(capítulo~\ref{ch:policies}, tabla~\ref{tab:policies}). La
+figura~\ref{fig:module-diagram} muestra la misma agrupación por capas de forma
+visual y coloca cada relación declarada sobre ella.
 
 \input{generated/layers.tex}

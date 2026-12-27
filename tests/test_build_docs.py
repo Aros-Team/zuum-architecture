@@ -146,7 +146,7 @@ def test_special_characters_escape_and_empty_relations(tmp_path):
 
     modules = (generated / "modules.tex").read_text(encoding="utf-8")
     assert r"Cat \& Dog 50\% \$x\_1\$ \#1 \{a\} \textasciitilde{} \textasciicircum{} \textbackslash{}" in modules
-    assert r"\itshape No relations declared in the model." in modules
+    assert r"\itshape No se declararon relaciones en el modelo." in modules
 
     system = (generated / "system.tex").read_text(encoding="utf-8")
     assert r"R\&D 100\% System" in system
@@ -157,7 +157,7 @@ def test_special_characters_escape_and_empty_relations(tmp_path):
 
     diagram = (generated / "diagram-modules.tex").read_text(encoding="utf-8")
     assert r"Cat \& Dog 50\% \$x\_1\$ \#1 \{a\} \textasciitilde{} \textasciicircum{} \textbackslash{}" in diagram
-    assert "No module relations declared in the model." in diagram
+    assert "No se declararon relaciones entre módulos en el modelo." in diagram
     assert r"\draw[relDependsOn]" not in diagram
 
 
@@ -185,7 +185,7 @@ def test_missing_identification_is_graceful(tmp_path):
     identification = (root / "documentation" / "latex" / "generated" / "identification.tex").read_text(encoding="utf-8")
     assert r"\label{tab:identification-modules}" in identification
     assert r"\label{tab:identification-layers}" in identification
-    assert "No module identification conventions" in identification
+    assert "No se declararon convenciones de identificación de módulos" in identification
 
 
 @pytest.mark.skipif(shutil.which("latexmk") is None, reason="LaTeX toolchain not installed")

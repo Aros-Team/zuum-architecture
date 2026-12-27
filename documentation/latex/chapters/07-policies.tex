@@ -1,36 +1,39 @@
-\chapter{Policies and Verification Rules}\label{ch:policies}
+\chapter{Políticas y reglas de verificación}\label{ch:policies}
 
-Policy rules turn architectural expectations into verifiable constraints. Each rule
-has a stable identifier, a title, an optional description, a severity and a
-verification definition that selects a strategy, an inspector and parameters.
-Table~\ref{tab:policies} summarises the declared rules and
-Table~\ref{tab:policy-params} renders their descriptions and parameters, including
-forbidden module or layer dependencies, forbidden Terraform resource types, ADR
-requirements and annotated test obligations.
+Las reglas de política convierten expectativas arquitectónicas en restricciones
+verificables. Cada regla tiene un identificador estable, un título, una descripción
+opcional, una severidad y una definición de verificación que selecciona estrategia,
+inspector y parámetros. La tabla~\ref{tab:policies} resume las reglas declaradas y
+la tabla~\ref{tab:policy-params} renderiza sus descripciones y parámetros, incluidas
+dependencias prohibidas entre módulos o capas, tipos de recurso de Terraform
+prohibidos, requisitos de ADR y obligaciones de pruebas anotadas.
 
-Rules are evaluated by an external architecture verifier against a target codebase;
-this document records the rules themselves, not their latest execution results.
-Policy IDs are referenced from architecture decision records, source annotations and
-verification reports, so they are stable keys rather than prose labels.
+Un verificador externo de arquitectura evalúa las reglas contra un código objetivo;
+este documento registra las reglas mismas, no sus últimos resultados de ejecución.
+Los IDs de política se referencian desde registros de decisión de arquitectura,
+anotaciones en el código y reportes de verificación, por lo que son claves estables
+y no etiquetas en prosa.
 
 \input{generated/policies.tex}
 
-\section{Verification Model and Gate Semantics}
+\section{Modelo de verificación y semántica de compuertas}
 
-A verifier reports one status per rule: \texttt{PASS} and \texttt{FAIL} for
-evaluated constraints, \texttt{WARNING} for non-blocking findings,
-\texttt{NOT\_VERIFIABLE} when evidence is missing or ambiguous and
-\texttt{SKIPPED} when a rule is not applicable or an inspector is not implemented.
-Missing evidence is never treated as \texttt{PASS}.
-Configuration and evidence problems, such as malformed source annotations, unknown
-rules or conflicting element identification, are reported as diagnostics separate
-from architectural failures.
+Un verificador informa un estado por regla: \texttt{PASS} y \texttt{FAIL} para
+restricciones evaluadas, \texttt{WARNING} para hallazgos no bloqueantes,
+\texttt{NOT\_VERIFIABLE} cuando falta evidencia o es ambigua y \texttt{SKIPPED}
+cuando una regla no aplica o un inspector no está implementado. La falta de
+evidencia nunca se trata como \texttt{PASS}.
 
-Rules with severity \texttt{error} and \texttt{warning} can drive a quality gate;
-\texttt{info} rules are informational. Supported verification strategies include
-static analysis of module dependencies, layer dependencies and Terraform resource
-types, checks over ADR metadata and sections, and correlation of annotated tests
-with executed test reports. Rules requesting an unimplemented inspector are reported
-as \texttt{SKIPPED} or \texttt{NOT\_VERIFIABLE} with a clear message rather than a
-fabricated result. Annotation syntax and framework-specific adapter details are
-documented alongside the model format.
+Los problemas de configuración y evidencia, como anotaciones mal formadas, reglas
+desconocidas o identificación conflictiva de elementos, se informan como
+diagnósticos separados de los incumplimientos arquitectónicos.
+
+Las reglas con severidad \texttt{error} y \texttt{warning} pueden gobernar una
+compuerta de calidad; las reglas \texttt{info} son informativas. Las estrategias de
+verificación soportadas incluyen análisis estático de dependencias entre módulos,
+dependencias entre capas y tipos de recurso de Terraform, verificación de metadatos
+y secciones de ADR, y correlación de pruebas anotadas con reportes de ejecución. Las
+reglas que solicitan un inspector no implementado se informan como
+\texttt{SKIPPED} o \texttt{NOT\_VERIFIABLE} con un mensaje claro en lugar de un
+resultado inventado. La sintaxis de anotaciones y los detalles de los adaptadores
+por framework se documentan junto al formato del modelo.

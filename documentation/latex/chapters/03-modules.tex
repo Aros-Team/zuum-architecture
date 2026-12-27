@@ -1,26 +1,28 @@
-\chapter{Modules and Relations}\label{ch:modules}
+\chapter{Módulos y relaciones}\label{ch:modules}
 
-A module is a unit of responsibility with a stable identifier, a name, an optional
-architectural layer and a short description. Table~\ref{tab:modules} lists the
-modules declared in the model, including the layer assigned to each module and its
-declared responsibilities. Table~\ref{tab:relations} records the declared relations
-between modules and their type, such as dependency, usage, publication or listening.
+Un módulo es una unidad de responsabilidad con un identificador estable, un nombre,
+una capa arquitectónica opcional y una descripción breve. La tabla~\ref{tab:modules}
+enumera los módulos declarados en el modelo, incluida la capa asignada a cada módulo
+y sus responsabilidades declaradas. La tabla~\ref{tab:relations} registra las
+relaciones declaradas entre módulos y su tipo, como dependencia, uso, publicación o
+escucha.
 
-These tables are generated from \texttt{model/modules.yaml}; they are the canonical
-structural view of the system in this document. Detailed internal design of each
-module is out of scope and belongs in separate design descriptions.
+Estas tablas se generan a partir de \texttt{model/modules.yaml}; son la vista
+estructural canónica del sistema en este documento. El diseño interno detallado de
+cada módulo queda fuera de alcance y pertenece a descripciones de diseño separadas.
 
 \input{generated/modules.tex}
 
-\section{Module Dependency Diagram}
+\section{Diagrama de dependencias entre módulos}
 
-Figure~\ref{fig:module-diagram} presents the same module and relation data as a
-layered diagram. Modules are grouped into bands according to their declared layer
-(ordered by ascending layer order, see Chapter~\ref{ch:layers}), and arrows show the
-declared relations. The layout is deterministic and is recomputed whenever the model
-changes; it is a structural overview, not a metric layout. When no relations are
-declared, the diagram still shows the module bands and notes the absence of
-relations. Cross-layer constraints and forbidden dependencies are not drawn here;
-they are expressed as verifiable policy rules in Chapter~\ref{ch:policies}.
+La figura~\ref{fig:module-diagram} presenta los mismos datos de módulos y relaciones
+como un diagrama por capas. Los módulos se agrupan en bandas según su capa declarada
+(ordenadas por el campo \texttt{order} ascendente, véase el
+capítulo~\ref{ch:layers}) y las flechas muestran las relaciones declaradas. La
+disposición es determinista y se recalcula cuando cambia el modelo; es una vista
+estructural, no una disposición métrica. Cuando no hay relaciones declaradas, el
+diagrama sigue mostrando las bandas de módulos y señala la ausencia de relaciones.
+Las restricciones entre capas y las dependencias prohibidas no se dibujan aquí; se
+expresan como reglas de política verificables en el capítulo~\ref{ch:policies}.
 
 \input{generated/diagram-modules.tex}

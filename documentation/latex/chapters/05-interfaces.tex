@@ -1,30 +1,32 @@
-\chapter{Interfaces and Source-of-Truth References}\label{ch:interfaces}
+\chapter{Interfaces y referencias a fuentes de verdad}\label{ch:interfaces}
 
-An interface entry in the model is a reference, not a copy. It records the
-interface identifier, type, provider, consumers and a path or location that points to
-the authoritative contract, such as an OpenAPI or AsyncAPI document, a protocol
-definition or another specification. Table~\ref{tab:interfaces} summarises the
-declared interfaces and Table~\ref{tab:interface-sources} lists their sources of
-truth and whether each source was found in the repository at build time.
+Una entrada de interfaz en el modelo es una referencia, no una copia. Registra el
+identificador de la interfaz, el tipo, el proveedor, los consumidores y una ruta o
+ubicación que apunta al contrato autoritativo, como un documento OpenAPI o AsyncAPI,
+una definición de protocolo u otra especificación. La tabla~\ref{tab:interfaces}
+resume las interfaces declaradas y la tabla~\ref{tab:interface-sources} lista sus
+fuentes de verdad y si cada fuente se encontró en el repositorio al compilar.
 
-Keeping contract bodies out of the architecture model avoids duplication and stale
-specifications. Reviewers should follow the listed source pointers for payloads,
-operations and error semantics; this document deliberately does not reproduce them.
+Mantener los cuerpos de los contratos fuera del modelo de arquitectura evita
+duplicación y especificaciones obsoletas. Los revisores deben seguir los punteros de
+origen listados para conocer cargas útiles, operaciones y semántica de errores; este
+documento deliberadamente no las reproduce.
 
 \input{generated/interfaces.tex}
 
-\section{Code and Model Identification Conventions}
+\section{Convenciones de identificación código-modelo}
 
-Verification tools need to connect physical source files and imports to model
-identifiers. The optional \texttt{identification.yaml} model file declares path
-patterns, import prefixes and exclusions that map files and imports to module and
-layer IDs. When an identification convention or a source annotation cannot map an
-element with confidence, verification must report the rule as
-\texttt{NOT\_VERIFIABLE} instead of assuming compliance.
+Las herramientas de verificación necesitan conectar archivos fuente e imports
+físicos con identificadores del modelo. El archivo opcional
+\texttt{identification.yaml} declara patrones de rutas, prefijos de importación y
+exclusiones que asignan archivos e imports a IDs de módulos y capas. Cuando una
+convención de identificación o una anotación en el código no puede asignar un
+elemento con certeza, la verificación debe informar la regla como
+\texttt{NOT\_VERIFIABLE} en lugar de asumir cumplimiento.
 
-Excluded path patterns and any declared module and layer conventions are rendered in
-the following fragment. If no identification model is declared, the tables are
-empty and identification relies on supported source annotations or is reported as
-not verifiable.
+Los patrones de rutas excluidas y las convenciones de módulos y capas declaradas se
+renderizan en el siguiente fragmento. Si no se declara un modelo de identificación,
+las tablas quedan vacías y la identificación depende de anotaciones soportadas en
+el código o se informa como no verificable.
 
 \input{generated/identification.tex}

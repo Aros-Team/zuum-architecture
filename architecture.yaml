@@ -1,6 +1,6 @@
 spec_version: "1.0.0"
 name: "Zuum"
-description: "Initial architecture-as-code model for Zuum: local-first POS, optional Zuum Cloud and electronic invoicing for Colombian restaurants."
+description: "Modelo inicial de arquitectura como código para Zuum: POS local-first, Zuum Cloud opcional y facturación electrónica para restaurantes en Colombia."
 model:
   system: model/system.yaml
   modules: model/modules.yaml

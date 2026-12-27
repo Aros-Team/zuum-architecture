@@ -1,4 +1,4 @@
-% Software Architecture Description -- template main document.
+% Descripción de Arquitectura -- documento principal.
 % Compile from this directory with:
 %   latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 % or from the repository root with:
@@ -7,6 +7,15 @@
 % generated/ are produced by scripts/build_docs.py and must not be edited.
 
 \documentclass[11pt,a4paper]{report}
+
+\usepackage[spanish,es-noshorthands]{babel}
+\addto\captionsspanish{%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\figurename}{Figura}%
+  \renewcommand{\contentsname}{Índice}%
+  \renewcommand{\listtablename}{Índice de tablas}%
+  \renewcommand{\listfigurename}{Índice de figuras}%
+}
 
 \usepackage{fontspec}
 \setmainfont{Latin Modern Roman}[Ligatures=TeX]
@@ -40,24 +49,26 @@
 
 \usepackage[
   colorlinks=true,
-  linkcolor=archnavy,
-  citecolor=archteal,
-  urlcolor=archteal,
+  linkcolor=arostealdark,
+  citecolor=arostealdark,
+  urlcolor=arostealdark,
   linktoc=all,
   bookmarksnumbered=true,
   bookmarksopen=true,
-  pdftitle={Software Architecture Description -- \ArchSystemName},
-  pdfsubject={Architecture description generated from the structured architecture model},
+  pdftitle={Descripción de Arquitectura -- \ArchSystemName},
+  pdfsubject={Descripción de arquitectura generada a partir del modelo arquitectónico estructurado},
   pdfcreator={Architecture documentation pipeline (LuaLaTeX)}
 ]{hyperref}
 
 % ---------------------------------------------------------------------------
-% Visual identity (generic, brand-neutral)
+% Identidad visual Aros Team (teal #B1DEDB y neutros oscuros)
 % ---------------------------------------------------------------------------
-\definecolor{archnavy}{HTML}{1F3A5F}
-\definecolor{archteal}{HTML}{2A7F8F}
-\definecolor{archgray}{HTML}{5B6770}
-\definecolor{archrule}{HTML}{D9E1E8}
+\definecolor{arosink}{HTML}{0B0B0D}
+\definecolor{arosteal}{HTML}{B1DEDB}
+\definecolor{arostealmid}{HTML}{7EB8B5}
+\definecolor{arostealdark}{HTML}{5A9996}
+\definecolor{arosgray}{HTML}{5B6770}
+\definecolor{arosrule}{HTML}{B1DEDB}
 
 % ---------------------------------------------------------------------------
 % Page layout and typography
@@ -74,24 +85,24 @@
 
 \titlespacing*{\chapter}{0pt}{8pt}{26pt}
 \titleformat{\chapter}[display]
-  {\normalfont\sffamily\bfseries\color{archnavy}}
+  {\normalfont\sffamily\bfseries\color{arostealdark}}
   {\raggedright\large\MakeUppercase{\chaptertitlename}~\thechapter}
   {6pt}
   {\raggedright\Huge}
-  [\vspace{6pt}{\color{archrule}\titlerule[1.2pt]}]
+  [\vspace{6pt}{\color{arosteal}\titlerule[1.2pt]}]
 \titleformat{\section}
-  {\normalfont\sffamily\Large\bfseries\color{archnavy}}{\thesection}{0.8em}{}
+  {\normalfont\sffamily\Large\bfseries\color{arostealdark}}{\thesection}{0.8em}{}
 \titleformat{\subsection}
-  {\normalfont\sffamily\large\bfseries\color{archnavy}}{\thesubsection}{0.8em}{}
+  {\normalfont\sffamily\large\bfseries\color{arostealdark}}{\thesubsection}{0.8em}{}
 \titleformat{\subsubsection}
-  {\normalfont\sffamily\normalsize\bfseries\color{archnavy}}{\thesubsubsection}{0.7em}{}
+  {\normalfont\sffamily\normalsize\bfseries\color{arostealdark}}{\thesubsubsection}{0.7em}{}
 \titlespacing*{\section}{0pt}{1.7em}{0.7em}
 \titlespacing*{\subsection}{0pt}{1.25em}{0.5em}
 \titlespacing*{\subsubsection}{0pt}{1.0em}{0.4em}
 
 \captionsetup{
   font=small,
-  labelfont={bf,color=archnavy},
+  labelfont={bf,color=arostealdark},
   labelsep=period,
   skip=6pt
 }
@@ -101,14 +112,14 @@
 % Running headers and footers.
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\color{archgray}\ArchSystemName}
-\fancyhead[R]{\small\sffamily\color{archgray}Software Architecture Description}
-\fancyfoot[C]{\small\sffamily\color{archgray}\thepage}
+\fancyhead[L]{\small\sffamily\color{arosgray}\ArchSystemName}
+\fancyhead[R]{\small\sffamily\color{arosgray}Descripción de Arquitectura}
+\fancyfoot[C]{\small\sffamily\color{arosgray}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{{\color{archrule}\hrule height \headrulewidth width \headwidth}}
+\renewcommand{\headrule}{{\color{arosrule}\hrule height \headrulewidth width \headwidth}}
 \fancypagestyle{plain}{%
   \fancyhf{}%
-  \fancyfoot[C]{\small\sffamily\color{archgray}\thepage}%
+  \fancyfoot[C]{\small\sffamily\color{arosgray}\thepage}%
   \renewcommand{\headrulewidth}{0pt}%
   \renewcommand{\headrule}{}%
 }
@@ -122,42 +133,42 @@
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay]
-  \fill[archnavy] (current page.north west) rectangle ([yshift=-4.7cm]current page.north east);
-  \fill[archteal] ([yshift=-4.7cm]current page.north west) rectangle ([yshift=-4.88cm]current page.north east);
-  \node[anchor=west, text=white, font=\sffamily\bfseries\large]
+  \fill[arosteal] (current page.north west) rectangle ([yshift=-4.7cm]current page.north east);
+  \fill[arostealdark] ([yshift=-4.7cm]current page.north west) rectangle ([yshift=-4.88cm]current page.north east);
+  \node[anchor=west, text=arosink, font=\sffamily\bfseries\large]
     at ([xshift=2.5cm,yshift=-1.9cm]current page.north west)
-    {SOFTWARE ARCHITECTURE DESCRIPTION};
-  \node[anchor=west, text=white!88!archnavy, font=\sffamily\small]
+    {DESCRIPCIÓN DE ARQUITECTURA};
+  \node[anchor=west, text=arosink!88, font=\sffamily\small]
     at ([xshift=2.5cm,yshift=-2.7cm]current page.north west)
-    {Generated from the structured architecture model};
+    {Generada a partir del modelo arquitectónico estructurado};
 \end{tikzpicture}
 
 \vspace*{5.4cm}
 
-{\sffamily\Huge\bfseries\color{archnavy} \ArchSystemName\par}
+{\sffamily\Huge\bfseries\color{arosink} \ArchSystemName\par}
 \vspace{0.45cm}
-{\sffamily\Large\color{archgray} \ArchDescription\par}
+{\sffamily\Large\color{arosgray} \ArchDescription\par}
 
 \vspace{1.6cm}
 
 \begingroup
 \small
 \renewcommand{\arraystretch}{1.35}
-\begin{tabularx}{\textwidth}{@{}>{\sffamily\color{archgray}}p{5.1cm} >{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\sffamily\color{arosgray}}p{5.1cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
-Document & Software Architecture Description \\
-System identifier & \texttt{\ArchSystemId} \\
-Architecture spec version & \ArchSpecVersion \\
-Generation date (UTC) & \ArchBuildDate \\
-Status & Generated document; the YAML model is the source of truth \\
+Documento & Descripción de Arquitectura \\
+Identificador del sistema & \texttt{\ArchSystemId} \\
+Versión de la especificación & \ArchSpecVersion \\
+Fecha de generación (UTC) & \ArchBuildDate \\
+Estado & Documento generado; el modelo YAML es la fuente de verdad \\
 \bottomrule
 \end{tabularx}
 \endgroup
 
 \vfill
 
-{\small\color{archgray}
-\noindent This document is a rendered view of \texttt{architecture.yaml} and the model files it references. Edit the model and rebuild; do not edit generated fragments by hand.\par}
+{\small\color{arosgray}
+\noindent Este documento es una vista renderizada de \texttt{architecture.yaml} y de los archivos de modelo que referencia. Edite el modelo y vuelva a compilar; no edite a mano los fragmentos generados.\par}
 
 \end{titlepage}
 
@@ -180,6 +191,6 @@ Status & Generated document; the YAML model is the source of truth \\
 \input{chapters/08-decisions.tex}
 \input{chapters/09-glossary-references.tex}
 
-\printbibliography[heading=bibintoc,title={References}]
+\printbibliography[heading=bibintoc,title={Referencias}]
 
 \end{document}

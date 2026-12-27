@@ -50,13 +50,13 @@ MODEL_KEYS = (
 )
 
 MODEL_LABELS = {
-    "system": "System",
-    "modules": "Modules",
-    "layers": "Layers",
+    "system": "Sistema",
+    "modules": "Módulos",
+    "layers": "Capas",
     "interfaces": "Interfaces",
-    "deployment": "Deployment",
-    "policies": "Policies",
-    "identification": "Identification",
+    "deployment": "Despliegue",
+    "policies": "Políticas",
+    "identification": "Identificación",
 }
 
 GENERATED_HEADER = (
@@ -341,7 +341,7 @@ def longtable(
         header_row,
         r"\midrule",
         r"\endfirsthead",
-        rf"\multicolumn{{{ncols}}}{{@{{}}l}}{{\small\itshape Table~\ref{{{label}}} (continued)}}\\",
+        rf"\multicolumn{{{ncols}}}{{@{{}}l}}{{\small\itshape Tabla~\ref{{{label}}} (continuación)}}\\",
         r"\toprule",
         header_row,
         r"\midrule",
@@ -412,7 +412,7 @@ def render_params(params: Any) -> str:
         key_l = esc_breakable(key)
         if isinstance(value, list):
             if not value:
-                blocks.append(rf"\textbf{{{key_l}:}} \textit{{(empty)}}")
+                blocks.append(rf"\textbf{{{key_l}:}} \textit{{(vacío)}}")
             elif all(isinstance(item, dict) for item in value):
                 items = [render_param_item(item) for item in value]
                 if len(items) == 1:
@@ -475,7 +475,7 @@ class DocBuilder:
 
     def model_source(self, key: str) -> str:
         source = self.model_paths.get(key)
-        return source if source else "not declared"
+        return source if source else "no declarado"
 
     # -- loading ------------------------------------------------------------
 
@@ -571,8 +571,8 @@ class DocBuilder:
 
     def generate_metadata(self) -> None:
         system = self.system_info
-        name = one_line(self.arch.get("name")) or one_line(system.get("name")) or "Architecture"
-        sys_id = one_line(system.get("id")) or "not-specified"
+        name = one_line(self.arch.get("name")) or one_line(system.get("name")) or "Arquitectura"
+        sys_id = one_line(system.get("id")) or "no-especificado"
         description = one_line(self.arch.get("description")) or one_line(
             system.get("description")
         )
@@ -594,7 +594,7 @@ class DocBuilder:
                 rows.append(
                     [
                         esc(label),
-                        r"\textit{not declared}",
+                        r"\textit{no declarado}",
                         "---",
                         r"\textit{No model file declared in \texttt{architecture.yaml}.}",
                     ]
@@ -604,31 +604,31 @@ class DocBuilder:
             if key == "system":
                 context = as_dict(data.get("context"), "system.context")
                 summary = (
-                    f"{len(as_list(context, 'actors', 'system.context'))} actor(s), "
-                    f"{len(as_list(context, 'external_systems', 'system.context'))} external system(s)"
+                    f"{len(as_list(context, 'actors', 'system.context'))} actor(es), "
+                    f"{len(as_list(context, 'external_systems', 'system.context'))} sistema(s) externo(s)"
                 )
             elif key == "modules":
                 summary = (
-                    f"{len(as_list(data, 'modules', 'modules'))} module(s), "
-                    f"{len(as_list(data, 'relations', 'modules'))} relation(s)"
+                    f"{len(as_list(data, 'modules', 'modules'))} módulo(s), "
+                    f"{len(as_list(data, 'relations', 'modules'))} relación(es)"
                 )
             elif key == "layers":
-                summary = f"{len(as_list(data, 'layers', 'layers'))} layer(s)"
+                summary = f"{len(as_list(data, 'layers', 'layers'))} capa(s)"
             elif key == "interfaces":
-                summary = f"{len(as_list(data, 'interfaces', 'interfaces'))} interface(s)"
+                summary = f"{len(as_list(data, 'interfaces', 'interfaces'))} interfaz(es)"
             elif key == "deployment":
                 summary = (
-                    f"{len(as_list(data, 'environments', 'deployment'))} environment(s), "
-                    f"{len(as_list(data, 'components', 'deployment'))} component(s), "
-                    f"{len(as_list(data, 'terraform', 'deployment'))} Terraform reference(s)"
+                    f"{len(as_list(data, 'environments', 'deployment'))} entorno(s), "
+                    f"{len(as_list(data, 'components', 'deployment'))} componente(s), "
+                    f"{len(as_list(data, 'terraform', 'deployment'))} referencia(s) Terraform"
                 )
             elif key == "policies":
-                summary = f"{len(as_list(data, 'rules', 'policies'))} rule(s)"
+                summary = f"{len(as_list(data, 'rules', 'policies'))} regla(s)"
             else:  # identification
                 mods = data.get("modules") if isinstance(data.get("modules"), dict) else {}
                 lays = data.get("layers") if isinstance(data.get("layers"), dict) else {}
                 summary = (
-                    f"{len(mods)} module convention(s), {len(lays)} layer convention(s)"
+                    f"{len(mods)} convención(es) de módulo, {len(lays)} convención(es) de capa"
                 )
             rows.append(
                 [
@@ -640,15 +640,15 @@ class DocBuilder:
             )
         body = longtable(
             [0.15, 0.30, 0.11, 0.44],
-            ["Model area", "Source file", "Schema", "Declared contents"],
+            ["Área del modelo", "Archivo fuente", "Esquema", "Contenido declarado"],
             rows,
-            r"Architecture model files referenced by \texttt{architecture.yaml}.",
+            r"Archivos del modelo de arquitectura referenciados por \texttt{architecture.yaml}.",
             "tab:model-inventory",
         )
         body += (
-            "\n\\noindent\\textit{This inventory is generated from the model metadata. "
-            "The YAML files and the contracts they reference remain the source of truth; "
-            "this document presents them for human review.}\n"
+            "\n\\noindent\\textit{Este inventario se genera a partir de los metadatos del modelo. "
+            "Los archivos YAML y los contratos que referencian siguen siendo la fuente de verdad; "
+            "este documento los presenta para revisión humana.}\n"
         )
         self.write_fragment("model.tex", body)
 
@@ -660,11 +660,11 @@ class DocBuilder:
         externals: list[Any] = []
         if system:
             identity_rows = [
-                ["System name", esc_cell(system.get("name", "---") or "---")],
-                ["System ID", esc_breakable(system.get("id", "---") or "---")],
+                ["Nombre del sistema", esc_cell(system.get("name", "---") or "---")],
+                ["ID del sistema", esc_breakable(system.get("id", "---") or "---")],
                 [
-                    "Description",
-                    esc_cell(system.get("description", "")) or r"\textit{Not described.}",
+                    "Descripción",
+                    esc_cell(system.get("description", "")) or r"\textit{Sin descripción.}",
                 ],
             ]
             context = as_dict(system.get("context"), "system.context")
@@ -696,37 +696,37 @@ class DocBuilder:
 
         source_tex = esc_breakable(self.model_source("system"))
         caption_source = (
-            rf"from \texttt{{{source_tex}}}" if declared else "system model not declared"
+            rf"desde \texttt{{{source_tex}}}" if declared else "modelo de sistema no declarado"
         )
         parts = []
         if not declared:
             parts.append(
-                "\\noindent\\textit{No system model is declared in \\texttt{architecture.yaml}.}\n"
+                "\\noindent\\textit{No se declaró un modelo de sistema en \\texttt{architecture.yaml}.}\n"
             )
         parts += [
             longtable(
                 [0.22, 0.78],
-                ["Property", "Value"],
+                ["Propiedad", "Valor"],
                 identity_rows,
-                f"System identity ({caption_source}).",
+                f"Identidad del sistema ({caption_source}).",
                 "tab:system-identity",
-                empty_text="No system model declared.",
+                empty_text="No se declaró un modelo de sistema.",
             ),
             longtable(
                 [0.24, 0.22, 0.54],
-                ["ID", "Actor", "Description / concern"],
+                ["ID", "Actor", "Descripción / preocupación"],
                 actor_rows,
-                f"Actors in the system context, treated as primary stakeholders ({caption_source}).",
+                f"Actores del contexto del sistema, tratados como interesados principales ({caption_source}).",
                 "tab:actors",
-                empty_text="No actors declared in the system context.",
+                empty_text="No se declararon actores en el contexto del sistema.",
             ),
             longtable(
                 [0.24, 0.22, 0.54],
-                ["ID", "External system", "Description / boundary concern"],
+                ["ID", "Sistema externo", "Descripción / preocupación de frontera"],
                 external_rows,
-                f"External systems at the context boundary ({caption_source}).",
+                f"Sistemas externos en la frontera de contexto ({caption_source}).",
                 "tab:external-systems",
-                empty_text="No external systems declared in the system context.",
+                empty_text="No se declararon sistemas externos en el contexto del sistema.",
             ),
         ]
         self.write_fragment("system.tex", "\n".join(parts))
@@ -753,9 +753,9 @@ class DocBuilder:
                     f"modules.yaml: module '{mid}' references unknown layer '{layer}'"
                 )
             if not layer:
-                layer_cell = r"\textit{unassigned}"
+                layer_cell = r"\textit{sin asignar}"
             elif layer not in layer_ids and layer_ids:
-                layer_cell = esc_breakable(layer) + r" \textit{(undeclared)}"
+                layer_cell = esc_breakable(layer) + r" \textit{(no declarada)}"
             else:
                 layer_cell = esc_breakable(layer)
             module_rows.append(
@@ -770,10 +770,10 @@ class DocBuilder:
 
         relation_rows = []
         type_meanings = {
-            "depends_on": "depends on",
-            "uses": "uses",
-            "publishes": "publishes to",
-            "listens": "listens to",
+            "depends_on": "depende de",
+            "uses": "usa",
+            "publishes": "publica en",
+            "listens": "escucha a",
         }
         for rel in relations:
             if not isinstance(rel, dict):
@@ -796,19 +796,19 @@ class DocBuilder:
 
         body = longtable(
             [0.15, 0.17, 0.18, 0.27, 0.23],
-            ["ID", "Module", "Layer", "Description", "Responsibilities"],
+            ["ID", "Módulo", "Capa", "Descripción", "Responsabilidades"],
             module_rows,
-            rf"Modules declared in \texttt{{{esc_breakable(self.model_source('modules'))}}}.",
+            rf"Módulos declarados en \texttt{{{esc_breakable(self.model_source('modules'))}}}.",
             "tab:modules",
-            empty_text="No modules declared in the model.",
+            empty_text="No se declararon módulos en el modelo.",
         )
         body += "\n" + longtable(
             [0.26, 0.26, 0.48],
-            ["From", "To", "Relation type"],
+            ["Desde", "Hacia", "Tipo de relación"],
             relation_rows,
-            "Declared relations between modules.",
+            "Relaciones declaradas entre módulos.",
             "tab:relations",
-            empty_text="No relations declared in the model.",
+            empty_text="No se declararon relaciones en el modelo.",
         )
         self.write_fragment("modules.tex", body)
 
@@ -859,7 +859,7 @@ class DocBuilder:
                     + ", ".join(esc_breakable(mid) for mid in member_ids)
                 )
             else:
-                members = r"\textit{none}"
+                members = r"\textit{ninguno}"
             rows.append(
                 [
                     esc(layer.get("order", "---") if layer.get("order") is not None else "---"),
@@ -871,22 +871,22 @@ class DocBuilder:
             )
         body = longtable(
             [0.10, 0.17, 0.17, 0.30, 0.26],
-            ["Order", "ID", "Layer", "Description", "Modules"],
+            ["Orden", "ID", "Capa", "Descripción", "Módulos"],
             rows,
-            rf"Architectural layers ordered by ascending \texttt{{order}} (from \texttt{{{esc_breakable(self.model_source('layers'))}}}).",
+            rf"Capas arquitectónicas ordenadas por \texttt{{order}} ascendente (desde \texttt{{{esc_breakable(self.model_source('layers'))}}}).",
             "tab:layers",
-            empty_text="No layers declared in the model.",
+            empty_text="No se declararon capas en el modelo.",
         )
         if unassigned:
             body += (
-                "\n\\noindent\\textit{Modules without a declared layer: "
+                "\n\\noindent\\textit{Módulos sin capa declarada: "
                 + ", ".join(esc_breakable(mid) for mid in unassigned)
-                + ". They appear as unassigned in the layer diagram.}\n"
+                + ". Aparecen como no asignados en el diagrama de capas.}\n"
             )
         if modules and not layers:
             body += (
-                "\n\\noindent\\textit{No layers are declared, so all modules are "
-                "unassigned with respect to layers.}\n"
+                "\n\\noindent\\textit{No se declararon capas, por lo que todos los módulos "
+                "quedan sin asignar respecto a capas.}\n"
             )
         self.write_fragment("layers.tex", body)
 
@@ -908,14 +908,14 @@ class DocBuilder:
             if source:
                 source_path = self.root / source
                 if source_path.exists():
-                    status = "Present in repository"
+                    status = "Presente en el repositorio"
                 else:
-                    status = r"\textit{Not found in repository}"
+                    status = r"\textit{No encontrado en el repositorio}"
                     self.warn(
                         f"interfaces.yaml: interface '{iid}' references missing source '{source}'"
                     )
             else:
-                status = r"\textit{Source not declared}"
+                status = r"\textit{Origen no declarado}"
             provider = one_line(iface.get("provider"))
             consumers = iface.get("consumers") if isinstance(iface.get("consumers"), list) else []
             if provider and module_ids and provider not in module_ids:
@@ -941,25 +941,25 @@ class DocBuilder:
             source_rows.append(
                 [
                     esc_breakable(iface.get("id", "---") or "---"),
-                    esc_breakable(source) if source else r"\textit{not declared}",
+                    esc_breakable(source) if source else r"\textit{no declarado}",
                     status,
                 ]
             )
         body = longtable(
             [0.13, 0.15, 0.12, 0.13, 0.13, 0.34],
-            ["ID", "Interface", "Type", "Provider", "Used by", "Description"],
+            ["ID", "Interfaz", "Tipo", "Proveedor", "Usado por", "Descripción"],
             rows,
-            rf"Interfaces declared in \texttt{{{esc_breakable(self.model_source('interfaces'))}}}.",
+            rf"Interfaces declaradas en \texttt{{{esc_breakable(self.model_source('interfaces'))}}}.",
             "tab:interfaces",
-            empty_text="No interfaces declared in the model.",
+            empty_text="No se declararon interfaces en el modelo.",
         )
         body += "\n" + longtable(
             [0.22, 0.44, 0.34],
-            ["Interface", "Source of truth", "Availability at build time"],
+            ["Interfaz", "Fuente de verdad", "Disponibilidad al compilar"],
             source_rows,
-            "Referenced interface contracts. The referenced files, not this document, define the contract contents.",
+            "Contratos de interfaz referenciados. Los archivos referenciados, no este documento, definen el contenido de los contratos.",
             "tab:interface-sources",
-            empty_text="No interface contract references declared in the model.",
+            empty_text="No se declararon referencias a contratos de interfaz en el modelo.",
         )
         self.write_fragment("interfaces.tex", body)
 
@@ -1014,19 +1014,19 @@ class DocBuilder:
             if tf_path:
                 target = self.root / tf_path
                 if target.is_dir():
-                    status = "Directory present"
+                    status = "Directorio presente"
                 elif target.is_file():
-                    status = "File present"
+                    status = "Archivo presente"
                 else:
-                    status = r"\textit{Not found in repository}"
+                    status = r"\textit{No encontrado en el repositorio}"
                     self.warn(
                         f"deployment.yaml: Terraform path '{tf_path}' does not exist in the repository"
                     )
             else:
-                status = r"\textit{Path not declared}"
+                status = r"\textit{Ruta no declarada}"
             tf_rows.append(
                 [
-                    esc_breakable(tf_path) if tf_path else r"\textit{not declared}",
+                    esc_breakable(tf_path) if tf_path else r"\textit{no declarado}",
                     status,
                     esc(desc) or "---",
                 ]
@@ -1034,27 +1034,27 @@ class DocBuilder:
         parts = [
             longtable(
                 [0.18, 0.25, 0.57],
-                ["ID", "Environment", "Description"],
+                ["ID", "Entorno", "Descripción"],
                 env_rows,
-                rf"Deployment environments declared in \texttt{{{esc_breakable(self.model_source('deployment'))}}}.",
+                rf"Entornos de despliegue declarados en \texttt{{{esc_breakable(self.model_source('deployment'))}}}.",
                 "tab:environments",
-                empty_text="No deployment environments declared.",
+                empty_text="No se declararon entornos de despliegue.",
             ),
             longtable(
                 [0.13, 0.22, 0.11, 0.16, 0.38],
-                ["ID", "Component", "Kind", "Module", "Description"],
+                ["ID", "Componente", "Tipo", "Módulo", "Descripción"],
                 comp_rows,
-                "Deployment components and the modules they realize.",
+                "Componentes de despliegue y los módulos que realizan.",
                 "tab:deployment-components",
-                empty_text="No deployment components declared.",
+                empty_text="No se declararon componentes de despliegue.",
             ),
             longtable(
                 [0.42, 0.22, 0.36],
-                ["Terraform path", "Availability at build time", "Description"],
+                ["Ruta Terraform", "Disponibilidad al compilar", "Descripción"],
                 tf_rows,
-                "Terraform references. The Terraform files are the source of truth for infrastructure resources.",
+                "Referencias de Terraform. Los archivos de Terraform son la fuente de verdad de los recursos de infraestructura.",
                 "tab:terraform-refs",
-                empty_text="No Terraform references declared.",
+                empty_text="No se declararon referencias de Terraform.",
             ),
         ]
         self.write_fragment("deployment.tex", "\n".join(parts))
@@ -1074,9 +1074,9 @@ class DocBuilder:
             # The verifier treats an omitted ``required`` as true for every
             # strategy (conservative default; mandatory for test-annotation).
             if "required" in verification and verification.get("required") is not None:
-                required = "yes" if bool(verification.get("required")) else "no"
+                required = "sí" if bool(verification.get("required")) else "no"
             else:
-                required = "yes"
+                required = "sí"
             rule_rows.append(
                 [
                     esc_breakable(rule.get("id", "---") or "---"),
@@ -1102,24 +1102,24 @@ class DocBuilder:
             )
         body = longtable(
             [0.18, 0.25, 0.11, 0.16, 0.19, 0.11],
-            ["Rule ID", "Title", "Severity", "Strategy", "Inspector", "Required"],
+            ["ID de regla", "Título", "Severidad", "Estrategia", "Inspector", "Obligatoria"],
             rule_rows,
-            rf"Verifiable policy rules declared in \texttt{{{esc_breakable(self.model_source('policies'))}}}.",
+            rf"Reglas de política verificables declaradas en \texttt{{{esc_breakable(self.model_source('policies'))}}}.",
             "tab:policies",
-            empty_text="No policy rules declared in the model.",
+            empty_text="No se declararon reglas de política en el modelo.",
             font=r"\footnotesize",
         )
         body += (
-            "\n\\noindent{\\footnotesize\\textit{Required is shown as yes or no; "
-            "omitted required defaults to yes for every strategy.}}\n"
+            "\n\\noindent{\\footnotesize\\textit{Obligatoria se muestra como sí o no; "
+            "si se omite required, el valor por defecto es sí para toda estrategia.}}\n"
         )
         body += "\n" + longtable(
             [0.20, 0.80],
-            ["Rule ID", "Description and verification parameters"],
+            ["ID de regla", "Descripción y parámetros de verificación"],
             param_rows,
-            "Details of policy rule verification parameters.",
+            "Detalle de los parámetros de verificación de las reglas de política.",
             "tab:policy-params",
-            empty_text="No policy rule details available.",
+            empty_text="No hay detalle de reglas de política disponible.",
         )
         self.write_fragment("policies.tex", body)
 
@@ -1128,21 +1128,21 @@ class DocBuilder:
         declared = data is not None
         source = esc_breakable(self.model_source("identification"))
         source_caption = (
-            rf"from \texttt{{{source}}}"
+            rf"desde \texttt{{{source}}}"
             if declared
-            else "no identification model declared"
+            else "modelo de identificación no declarado"
         )
         parts: list[str] = []
         if data is None:
             parts.append(
-                "\\noindent\\textit{No code-to-model identification conventions are declared "
-                "in \\texttt{architecture.yaml}.}\n"
+                "\\noindent\\textit{No se declararon convenciones de identificación código-modelo "
+                "en \\texttt{architecture.yaml}.}\n"
             )
             data = {}
         excludes = as_list(data, "exclude", "identification")
         if excludes:
             parts.append(
-                "\\noindent Excluded path patterns: "
+                "\\noindent Patrones de rutas excluidos: "
                 + ", ".join(esc_breakable(p) for p in excludes)
                 + ".\n"
             )
@@ -1161,11 +1161,11 @@ class DocBuilder:
         parts.append(
             longtable(
                 [0.18, 0.41, 0.41],
-                ["Module ID", "Path patterns", "Import prefixes"],
+                ["ID de módulo", "Patrones de ruta", "Prefijos de importación"],
                 module_rows,
-                f"Module identification conventions ({source_caption}).",
+                f"Convenciones de identificación de módulos ({source_caption}).",
                 "tab:identification-modules",
-                empty_text="No module identification conventions declared.",
+                empty_text="No se declararon convenciones de identificación de módulos.",
             )
         )
         layer_rows = []
@@ -1183,11 +1183,11 @@ class DocBuilder:
         parts.append(
             longtable(
                 [0.18, 0.41, 0.41],
-                ["Layer ID", "Path patterns", "Import prefixes"],
+                ["ID de capa", "Patrones de ruta", "Prefijos de importación"],
                 layer_rows,
-                f"Layer identification conventions ({source_caption}).",
+                f"Convenciones de identificación de capas ({source_caption}).",
                 "tab:identification-layers",
-                empty_text="No layer identification conventions declared.",
+                empty_text="No se declararon convenciones de identificación de capas.",
             )
         )
         self.write_fragment("identification.tex", "\n".join(parts))
@@ -1227,11 +1227,11 @@ class DocBuilder:
 
         rows: list[dict[str, Any]] = []
         palette = [
-            ("blue!5", "blue!45!black"),
-            ("green!6", "green!35!black"),
-            ("orange!8", "orange!55!black"),
-            ("violet!6", "violet!45!black"),
-            ("teal!6", "teal!45!black"),
+            ("arosteal!25", "arostealdark"),
+            ("arosteal!10", "arosink"),
+            ("arostealmid!18", "arostealdark"),
+            ("arosink!5", "arosink"),
+            ("arosteal!35", "arostealdark"),
             ("gray!10", "black!65"),
         ]
         band_index = 0
@@ -1254,8 +1254,8 @@ class DocBuilder:
             rows.append(
                 {
                     "id": "__unassigned__",
-                    "label": "Unassigned",
-                    "sublabel": "no declared layer",
+                    "label": "Sin asignar",
+                    "sublabel": "sin capa declarada",
                     "fill": fill,
                     "label_color": label_color,
                     "members": unassigned,
@@ -1263,14 +1263,14 @@ class DocBuilder:
             )
 
         figure_caption = (
-            r"Module diagram generated from the architecture model: layers are shown as bands "
-            r"(ascending layer \texttt{order}) and arrows represent declared module relations."
+            r"Diagrama de módulos generado a partir del modelo de arquitectura: las capas se muestran como bandas "
+            r"(\texttt{order} ascendente) y las flechas representan las relaciones declaradas entre módulos."
         )
         if not modules:
             body = (
                 "\\begin{figure}[htbp]\n\\centering\n"
                 "\\fbox{\\parbox{0.8\\linewidth}{\\centering\\itshape "
-                "No modules are declared in the architecture model, so no module diagram can be generated.}}\n"
+                "No se declararon módulos en el modelo de arquitectura, por lo que no se puede generar un diagrama de módulos.}}\n"
                 f"\\caption{{{figure_caption}}}\n\\label{{fig:module-diagram}}\n\\end{{figure}}\n"
             )
             self.write_fragment("diagram-modules.tex", body)
@@ -1396,7 +1396,7 @@ class DocBuilder:
         # Legend.
         if legend_items:
             lines.append(
-                rf"  \node[anchor=west, font=\small\bfseries] at ({legend_x:.2f}, {legend_y:.2f}) {{Relations:}};"
+                rf"  \node[anchor=west, font=\small\bfseries] at ({legend_x:.2f}, {legend_y:.2f}) {{Relaciones:}};"
             )
             cursor = legend_x + 2.0
             for style, label in legend_items:
@@ -1408,7 +1408,7 @@ class DocBuilder:
         elif not edge_lines:
             lines.append(
                 rf"  \node[anchor=west, font=\small\itshape, text=black!65] at ({xmin_global:.2f}, {legend_y:.2f}) "
-                r"{No module relations declared in the model.};"
+                r"{No se declararon relaciones entre módulos en el modelo.};"
             )
         lines.append(r"\end{tikzpicture}")
         lines.append(r"\end{adjustbox}")
@@ -1439,15 +1439,15 @@ class DocBuilder:
             )
             self.write_fragment(
                 "adrs.tex",
-                f"\\noindent\\textit{{No decisions directory was found at "
+                f"\\noindent\\textit{{No se encontró el directorio de decisiones en "
                 f"\\texttt{{{esc_breakable(decisions_dir_rel)}}}.}}\n\n"
                 + longtable(
                     [0.16, 0.42, 0.20, 0.22],
-                    ["ADR", "Title", "Status", "Date"],
+                    ["ADR", "Título", "Estado", "Fecha"],
                     [],
-                    rf"Architecture decision records found in \texttt{{{esc_breakable(decisions_dir_rel)}}}.",
+                    rf"Registros de decisión de arquitectura encontrados en \texttt{{{esc_breakable(decisions_dir_rel)}}}.",
                     "tab:adr-index",
-                    empty_text="No decisions directory found.",
+                    empty_text="No se encontró el directorio de decisiones.",
                 ),
             )
             return
@@ -1495,20 +1495,20 @@ class DocBuilder:
         parts.append(
             longtable(
                 [0.16, 0.42, 0.20, 0.22],
-                ["ADR", "Title", "Status", "Date"],
+                ["ADR", "Título", "Estado", "Fecha"],
                 index_rows,
-                rf"Architecture decision records found in \texttt{{{esc_breakable(decisions_dir_rel)}}}. Status and date values are taken from each record's metadata.",
+                rf"Registros de decisión de arquitectura encontrados en \texttt{{{esc_breakable(decisions_dir_rel)}}}. El estado y la fecha se toman de los metadatos de cada registro.",
                 "tab:adr-index",
-                empty_text="No architecture decision records found.",
+                empty_text="No se encontraron registros de decisión de arquitectura.",
             )
         )
 
         if template_files:
             rel_template = f"{decisions_dir_rel}/{template_files[0].name}"
             parts.append(
-                "\\noindent\\textit{The ADR template "
-                f"\\texttt{{{esc_breakable(rel_template)}}} is excluded from the rendered "
-                "decision records.}\n"
+                "\\noindent\\textit{La plantilla de ADR "
+                f"\\texttt{{{esc_breakable(rel_template)}}} se excluye de los registros "
+                "de decisión renderizados.}\n"
             )
 
         for adr, adr_id, adr_title, label in prepared:
