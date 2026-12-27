@@ -113,7 +113,7 @@ the GitHub token caveat.
 
 ## Publishing and using tags
 
-- Release tags are `vMAJOR.MINOR.PATCH` (for example `v0.1.0`) and point to
+- Release tags are `vMAJOR.MINOR.PATCH` (for example `v0.2.0`) and point to
   immutable release commits. Do not move or delete published tags.
 - Each GitHub Release carries the generated `architecture.pdf` and
   `architecture-<tag>.pdf` assets (see `docs/release-please.md`).
@@ -123,7 +123,7 @@ the GitHub token caveat.
   ```yaml
   with:
     architecture-repository: Aros-Team/zuum-architecture
-    architecture-ref: v0.1.0
+    architecture-ref: v0.2.0
   ```
 
   Prefer a release tag (or commit SHA) over a moving branch such as `main` so

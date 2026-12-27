@@ -44,10 +44,10 @@ jobs:
         run: pytest --junitxml=reports/pytest.xml
 
       - name: Verify architecture rules
-        uses: Aros-Team/architecture-verifier-action@v0.1.0 # pin a released tag or commit SHA
+        uses: Aros-Team/architecture-verifier-action@v0.2.0 # pin a released tag or commit SHA
         with:
           architecture-repository: Aros-Team/zuum-architecture
-          architecture-ref: v0.1.0
+          architecture-ref: v0.2.0
           scope: all
           test-reports: reports/pytest.xml
           test-framework: auto

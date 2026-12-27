@@ -86,13 +86,13 @@ If you do not configure a PAT, you can still attach the PDF after a release:
 run the **Attach PDF to release** workflow manually with the release tag:
 
 ```bash
-gh workflow run release-assets.yml -f tag=v0.1.0
+gh workflow run release-assets.yml -f tag=v0.2.0
 ```
 
 Or upload locally built PDFs:
 
 ```bash
-gh release upload v0.1.0 architecture.pdf architecture-v0.1.0.pdf --clobber
+gh release upload v0.2.0 architecture.pdf architecture-v0.2.0.pdf --clobber
 ```
 
 ## PDF release assets
@@ -107,7 +107,7 @@ gh release upload v0.1.0 architecture.pdf architecture-v0.1.0.pdf --clobber
 3. runs `python scripts/build_docs.py`, which must produce
    `documentation/latex/build/architecture.pdf` (see `docs/latex.md`);
 4. copies it to `architecture.pdf` and `architecture-<tag>.pdf` (for example
-   `architecture-v0.1.0.pdf`);
+   `architecture-v0.2.0.pdf`);
 5. uploads both to the GitHub Release with `gh release upload <tag> ... --clobber`
    using `GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}`.
 

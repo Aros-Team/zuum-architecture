@@ -103,10 +103,10 @@ permissions:
 steps:
   - uses: actions/checkout@v4
   - run: pytest --junitxml=reports/pytest.xml
-  - uses: Aros-Team/architecture-verifier-action@v0.1.0 # pin a released tag or commit SHA
+  - uses: Aros-Team/architecture-verifier-action@v0.2.0 # pin a released tag or commit SHA
     with:
       architecture-repository: Aros-Team/zuum-architecture
-      architecture-ref: v0.1.0
+      architecture-ref: v0.2.0
       scope: all
       test-reports: reports/pytest.xml
       fail-on: error
@@ -137,7 +137,7 @@ Two versions are tracked independently (see [`docs/versioning.md`](docs/versioni
   supported range `>=1.0.0 <2.0.0`).
 - The repository **release version** starts at `0.1.0` and is managed by
   Release Please using Conventional Commits, `version.txt` and
-  `.release-please-manifest.json`, producing tags such as `v0.1.0`.
+  `.release-please-manifest.json`, producing tags such as `v0.2.0`.
 
 Publishing a release triggers the PDF asset workflow (when configured with a
 token that can trigger workflows, or via manual dispatch), attaching
