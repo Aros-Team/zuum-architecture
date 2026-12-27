@@ -87,7 +87,7 @@ and `error`.
   1. explicit annotations `@architecture-module` / `@architecture-layer`;
   2. conventions in `model/identification.yaml` (`paths`, `import_prefixes`).
 - If an annotation and a convention disagree (for example the path convention
-  says `orders` but the file has `@architecture-module billing`), or if a file
+  says `ventas` but the file has `@architecture-module facturacion`), or if a file
   has two module annotations (or two layer annotations), the result is
   `IDENTIFICATION_CONFLICT`. Affected rules are `NOT_VERIFIABLE`.
 - Malformed annotations or IDs that do not exist in the model are reported as
@@ -102,29 +102,30 @@ A file can be identified for both module and layer, as the examples below show.
 ## Language examples
 
 Full illustrative snippets live in `examples/annotations/`. They are not a
-runnable project; copy the style into real tests. Note that all four examples
-use `EXAMPLE-ARCH-002` from the seeded model. Use only one annotated test per
-rule in a real repository, and replace the placeholder assertions.
+runnable project; copy the style into the real tests of each Zuum
+implementation repository. All four examples use `ZUUM-ARCH-002` from the
+Zuum model. Use only one annotated test per rule in a real repository and
+replace the placeholder assertions.
 
 ### Python (pytest)
 
 ```python
-# @architecture-module orders
-# @architecture-layer application
+# @architecture-module ventas
+# @architecture-layer dominio
 
-# @architecture-rule EXAMPLE-ARCH-002
-def test_orders_boundaries_are_covered():
+# @architecture-rule ZUUM-ARCH-002
+def test_venta_offline_se_confirma_en_sqlite():
     assert True  # replace with a real assertion
 ```
 
 ### TypeScript (Jest or Vitest)
 
 ```ts
-// @architecture-module orders
-// @architecture-layer application
+// @architecture-module ventas
+// @architecture-layer dominio
 
-// @architecture-rule EXAMPLE-ARCH-002
-test("orders boundaries are covered", () => {
+// @architecture-rule ZUUM-ARCH-002
+test("la venta offline se confirma en SQLite", () => {
   expect(true).toBe(true);
 });
 ```
@@ -135,17 +136,17 @@ The same comments work with Jest or Vitest. In real projects, import `test` and
 ### Java (JUnit 5)
 
 ```java
-// @architecture-module orders
-// @architecture-layer application
-package com.example.orders;
+// @architecture-module ventas
+// @architecture-layer dominio
+package com.example.ventas;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
-class OrdersBoundaryTest {
-    // @architecture-rule EXAMPLE-ARCH-002
+class VentasOfflineTest {
+    // @architecture-rule ZUUM-ARCH-002
     @Test
-    void ordersBoundariesAreCovered() {
+    void ventaOfflineSeConfirmaEnSqlite() {
         assertTrue(true, "placeholder for a real assertion");
     }
 }
@@ -154,12 +155,12 @@ class OrdersBoundaryTest {
 ### Rust
 
 ```rust
-// @architecture-module orders
-// @architecture-layer application
+// @architecture-module ventas
+// @architecture-layer dominio
 
-// @architecture-rule EXAMPLE-ARCH-002
+// @architecture-rule ZUUM-ARCH-002
 #[test]
-fn orders_boundaries_are_covered() {
+fn venta_offline_se_confirma_en_sqlite() {
     assert_eq!(1 + 1, 2);
 }
 ```
@@ -170,9 +171,9 @@ In `model/policies.yaml`:
 
 ```yaml
 rules:
-  - id: EXAMPLE-ARCH-002
-    title: Orders module boundaries are covered by an annotated architectural test
-    description: At least one automated test annotated with @architecture-rule EXAMPLE-ARCH-002 must pass.
+  - id: ZUUM-ARCH-002
+    title: El flujo de venta offline cuenta con una prueba arquitectónica anotada
+    description: Al menos una prueba automatizada debe estar anotada con @architecture-rule ZUUM-ARCH-002 y pasar en el reporte de pruebas.
     severity: error
     verification:
       strategy: test-annotation
@@ -220,7 +221,7 @@ its file path and test name.
 - name: Verify architecture
   uses: Aros-Team/architecture-verifier-action@v0.1.0 # pin a released tag or commit SHA
   with:
-    architecture-repository: your-org/architecture-template
+    architecture-repository: Aros-Team/zuum-architecture
     architecture-ref: v0.1.0
     test-reports: |
       reports/pytest.xml
@@ -285,7 +286,7 @@ jobs:
       - name: Verify architecture
         uses: Aros-Team/architecture-verifier-action@v0.1.0
         with:
-          architecture-repository: your-org/architecture-template
+          architecture-repository: Aros-Team/zuum-architecture
           architecture-ref: v0.1.0
           test-reports: reports/**
           test-framework: auto

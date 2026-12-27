@@ -19,7 +19,7 @@ version and points to every model file.
 
 ```yaml
 spec_version: "1.0.0"          # SemVer of the architecture format, required
-name: "Example Inventory Platform"
+name: "Zuum"
 description: "Optional free text."
 model:                         # all keys except identification are required
   system: model/system.yaml
@@ -48,9 +48,9 @@ The validator rejects unknown manifest properties.
 - Every model file has `schema_version: "1.0"` (required, exact match for the
   current schemas).
 - Element identifiers (`id`) use lowercase kebab-case:
-  `^[a-z][a-z0-9-]*$` (for example `orders`, `order-api`).
+  `^[a-z][a-z0-9-]*$` (for example `ventas`, `order-api`).
 - Policy rule identifiers use uppercase segments separated by hyphens:
-  `^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$` (for example `EXAMPLE-ARCH-001`).
+  `^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$` (for example `ZUUM-ARCH-001`).
 - Model files reject unknown properties (`additionalProperties: false`), so
   typos fail fast instead of being ignored.
 - Paths in the model are references. Do not paste contract contents into the
@@ -63,18 +63,18 @@ present; both context lists are required, even if empty.
 
 ```yaml
 schema_version: "1.0"
-id: inventory-platform
-name: Example Inventory Platform
+id: zuum
+name: Zuum
 description: Optional text.
 context:
   actors:
-    - id: customer
-      name: Customer
-      description: Browses the catalogue and places orders.
+    - id: personal-local
+      name: Personal del local
+      description: Cajero, mesero y cocina; opera ventas, mesas, caja y comandas.
   external_systems:
-    - id: payment-gateway
-      name: Payment gateway
-      description: Processes customer payments.
+    - id: factus
+      name: Factus
+      description: Proveedor de facturación electrónica por defecto.
 ```
 
 | Field | Required | Notes |
@@ -90,7 +90,7 @@ IDs must be unique within each list.
 
 ## `model/layers.yaml`
 
-Architectural layers (for example domain, application, infrastructure). The
+Architectural layers of Zuum (dominio, aplicacion, infraestructura, presentacion). The
 layer list defines allowed names for `module.layer`, and layer rules refer to
 these IDs. Allowed or forbidden dependencies are **not** stored here; they are
 policies in `model/policies.yaml`.
@@ -98,16 +98,19 @@ policies in `model/policies.yaml`.
 ```yaml
 schema_version: "1.0"
 layers:
-  - id: domain
-    name: Domain
+  - id: dominio
+    name: Dominio
     order: 1
-    description: Business rules and core concepts.
-  - id: application
-    name: Application
+    description: Reglas de negocio y conceptos centrales del restaurante.
+  - id: aplicacion
+    name: Aplicación
     order: 2
-  - id: infrastructure
-    name: Infrastructure
+  - id: infraestructura
+    name: Infraestructura
     order: 3
+  - id: presentacion
+    name: Presentación
+    order: 4
 ```
 
 | Field | Required | Notes |
@@ -127,17 +130,18 @@ layer. Optional `relations` documents intended dependencies between modules.
 ```yaml
 schema_version: "1.0"
 modules:
-  - id: orders
-    name: Orders
-    layer: application
-    description: Order intake, validation and orchestration.
-    responsibilities: [order-intake, order-validation]
-  - id: catalog
-    name: Catalog
-    layer: domain
+  - id: ventas
+    name: Ventas, mesas y caja
+    layer: dominio
+    description: Pedidos, salón, cuentas, propinas, turnos de caja y medios de pago.
+    responsibilities: [pedidos, mesas, caja, turnos]
+  - id: catalogo
+    name: Catálogo e inventario
+    layer: dominio
+    description: Productos, combos, recetas, insumos y compras.
 relations:
-  - from: orders
-    to: catalog
+  - from: ventas
+    to: catalogo
     type: depends_on
 ```
 
@@ -163,13 +167,12 @@ is not duplicated in the model.
 ```yaml
 schema_version: "1.0"
 interfaces:
-  - id: orders-api
-    name: Orders API
+  - id: api-panel
+    name: API del panel
     type: openapi
-    source: contracts/orders.openapi.yaml
-    description: HTTP contract exposed by the Orders module.
-    provider: orders
-    consumers: [billing]
+    description: Contrato HTTP del panel de Zuum Cloud (fuente de verdad pendiente de definir).
+    provider: api-cloud
+    consumers: [panel-web]
 ```
 
 | Field | Required | Notes |
@@ -190,18 +193,15 @@ Terraform remains the source of truth; the model only references paths.
 ```yaml
 schema_version: "1.0"
 environments:
-  - id: production
-    name: Production
-    description: Live environment.
+  - id: local-restaurante
+    name: Local del restaurante
+    description: Terminales POS, nodo local, impresora y copia local; opera sin internet.
 components:
-  - id: api
-    name: Inventory API
-    kind: service
-    module: orders
-    description: Main HTTP service.
-terraform:
-  - path: infrastructure/terraform
-    description: Terraform root module.
+  - id: pos-local
+    name: Aplicación POS local
+    kind: desktop-app
+    module: ventas
+    description: Aplicación Angular + Tauri en Windows y Android con su núcleo local y SQLite.
 ```
 
 | Field | Required | Notes |
@@ -225,19 +225,19 @@ stable ID, a title, a severity and a verification strategy.
 ```yaml
 schema_version: "1.0"
 rules:
-  - id: EXAMPLE-ARCH-001
-    title: Orders must not depend on Notifications
-    description: Optional detail.
+  - id: ZUUM-ARCH-001
+    title: Los módulos locales de dominio no deben depender de módulos cloud
+    description: Ventas, catálogo y facturación deben poder operar sin Zuum Cloud.
     severity: error
     verification:
       strategy: static-analysis
       inspector: module-dependencies
       params:
         forbidden:
-          - from: orders
-            to: notifications
-  - id: EXAMPLE-ARCH-002
-    title: Orders boundaries are covered by an annotated test
+          - from: ventas
+            to: api-cloud
+  - id: ZUUM-ARCH-002
+    title: El flujo de venta offline cuenta con una prueba arquitectónica anotada
     severity: error
     verification:
       strategy: test-annotation
@@ -290,13 +290,13 @@ exclude:
   - "**/node_modules/**"
   - "**/target/**"
 modules:
-  orders:
-    paths: ["src/orders/**"]
-    import_prefixes: ["orders", "com.example.orders", "@/modules/orders", "crate::orders"]
+  ventas:
+    paths: ["src/ventas/**"]
+    import_prefixes: ["ventas", "com.example.ventas", "@/modules/ventas", "crate::ventas"]
 layers:
-  application:
-    paths: ["src/orders/**", "src/application/**"]
-    import_prefixes: ["application", "com.example.application"]
+  aplicacion:
+    paths: ["src/aplicacion/**"]
+    import_prefixes: ["aplicacion", "com.example.aplicacion"]
 ```
 
 | Field | Required | Notes |
@@ -315,8 +315,8 @@ must agree with explicit annotations; a conflict produces
 
 Architecture decisions are Markdown files in the directory named by
 `decisions.directory` (default `decisions`). Start from
-`decisions/ADR-template.md`; the seeded example is
-`decisions/ADR-0001-example.md`.
+`decisions/ADR-template.md`; the initial Zuum decision is
+`decisions/ADR-0001-stack-cliente.md`.
 
 Conventions used by the v1 ADR inspector:
 
@@ -405,35 +405,34 @@ never automatically `PASS`.
 The repository's own release version (Release Please, `version.txt`) is
 independent from `spec_version`. See `docs/versioning.md` for the full policy.
 
-## Adapting or replacing the example
+## Mantener y ampliar el modelo de Zuum
 
-The seeded "Example Inventory Platform" is fictional and exists only to show
-the format. Replace it deliberately:
+Este repositorio contiene el modelo arquitectónico inicial de Zuum. Los
+elementos descritos son un punto de partida para revisar y evolucionar con el
+equipo:
 
-1. Update `architecture.yaml` `name`, `description` and `spec_version` (keep
-   `"1.0.0"` unless you are changing the format implementation itself).
-2. Replace `model/system.yaml` with your system identity, actors and external
-   systems; remove the example actors and external systems.
-3. Define your layers and modules in `model/layers.yaml` and
-   `model/modules.yaml`, then update relations. Keep IDs short, stable and
-   kebab-case.
-4. List your real interfaces and point `source` at your existing OpenAPI,
-   AsyncAPI or protobuf files (or remove the interfaces list entries if you
-   have none yet).
-5. Describe your environments, components and Terraform paths in
-   `model/deployment.yaml`; keep the Terraform files themselves in your
-   repository.
-6. Replace the `EXAMPLE-ARCH-*` rules in `model/policies.yaml` with rules that
-   express your real constraints. For each `adr` rule, write the referenced
-   ADR in `decisions/` using `decisions/ADR-template.md`.
-7. Update `model/identification.yaml` path and import conventions to match your
-   source tree, or delete the file and rely on file-level annotations.
-8. Add real annotated tests where you use `strategy: test-annotation` (see
-   `docs/annotations.md`). Remove the illustrative snippets in
-   `examples/annotations/` if you do not need them, and never copy several
-   snippets for the same rule into one repository.
-9. Delete the fictional `decisions/ADR-0001-example.md` (and replace
-   `contracts/orders.openapi.yaml` and `infrastructure/terraform/` with your
-   own files or remove them with their references).
-10. Run `python scripts/validate_model.py` and `pytest`; both must pass before
-    you create a release tag for consumers to pin.
+1. Revisar y aprobar `decisions/ADR-0001-stack-cliente.md` y registrar nuevas
+   decisiones significativas con `decisions/ADR-template.md`.
+2. Mantener `model/system.yaml`, `model/modules.yaml`, `model/layers.yaml` y las
+   relaciones de `model/modules.yaml` alineados con la arquitectura acordada; los IDs deben ser
+   estables y en kebab-case.
+3. Definir los contratos reales (por ejemplo OpenAPI del panel o el contrato de
+   eventos de sincronización) en sus repositorios de implementación y
+   referenciarlos con `source` en `model/interfaces.yaml` en lugar de duplicar
+   su contenido.
+4. Cuando exista infraestructura declarativa, referenciar sus rutas en
+   `model/deployment.yaml` (`terraform[].path`); Terraform sigue siendo la
+   fuente de verdad.
+5. Agregar convenciones de `model/identification.yaml` solo cuando aporten
+   valor; los repositorios de implementación pueden identificar archivos con
+   anotaciones `@architecture-module` y `@architecture-layer` sin imponer una
+   estructura de carpetas.
+6. Las reglas de `model/policies.yaml` deben corresponder a verificadores
+   realmente implementados por `architecture-verifier-action`; no declarar
+   reglas que no puedan verificarse.
+7. Escribir pruebas anotadas reales en los repositorios de implementación
+   (`@architecture-rule ZUUM-ARCH-002`) y no copiar los ejemplos ilustrativos
+   como si fueran evidencia.
+8. Ejecutar `python scripts/validate_model.py`, `pytest` y
+   `python scripts/build_docs.py` antes de crear una etiqueta de release para
+   que los consumidores puedan fijarla.

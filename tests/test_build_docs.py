@@ -21,7 +21,7 @@ def _copy_docs_repo(tmp_path: Path) -> Path:
     target = tmp_path / "repo"
     target.mkdir()
     shutil.copy2(REPO_ROOT / "architecture.yaml", target / "architecture.yaml")
-    for name in ("model", "decisions", "contracts", "infrastructure"):
+    for name in ("model", "decisions"):
         shutil.copytree(REPO_ROOT / name, target / name)
     shutil.copytree(
         REPO_ROOT / "documentation" / "latex",
@@ -51,7 +51,7 @@ def test_escape_helpers_cover_latex_specials():
     escaped = build_docs.esc(raw)
     for token in (r"\&", r"\%", r"\$", r"\#", r"\_", r"\{", r"\}", r"\textasciitilde{}", r"\textasciicircum{}", r"\textbackslash{}"):
         assert token in escaped
-    assert build_docs.esc("orders") == "orders"
+    assert build_docs.esc("ventas") == "ventas"
     assert r"\allowbreak" in build_docs.esc_breakable("model/modules.yaml")
 
 
@@ -70,12 +70,12 @@ def test_markdown_inline_and_blocks():
 
 def test_render_params_shapes():
     params = {
-        "forbidden": [{"from": "orders", "to": "notifications"}],
+        "forbidden": [{"from": "ventas", "to": "api-cloud"}],
         "forbidden_resource_types": ["example_resource"],
         "decision": "ADR-0001",
     }
     rendered = build_docs.render_params(params)
-    assert r"orders $\rightarrow$ notifications" in rendered
+    assert r"ventas $\rightarrow$ api-\allowbreak{}cloud" in rendered
     assert r"\textbf{forbidden\_\allowbreak{}resource\_\allowbreak{}types:}" in rendered
     assert r"example\_\allowbreak{}resource" in rendered
     assert build_docs.render_params(None) == ""
@@ -102,13 +102,13 @@ def test_generates_seeded_fragments_and_excludes_adr_template(tmp_path):
     assert expected <= {p.name for p in generated.glob("*.tex")}
 
     metadata = (generated / "metadata.tex").read_text(encoding="utf-8")
-    assert r"\newcommand{\ArchSystemName}{Example Inventory Platform}" in metadata
+    assert r"\newcommand{\ArchSystemName}{Zuum}" in metadata
     assert r"\newcommand{\ArchSpecVersion}{1.0.0}" in metadata
 
     adrs = (generated / "adrs.tex").read_text(encoding="utf-8")
     assert "ADR-0001" in adrs
-    assert "Local-first data ownership" in adrs
-    assert r"\label{adr:ADR-0001-example}" in adrs
+    assert "Stack del cliente local-first" in adrs
+    assert r"\label{adr:ADR-0001-stack-cliente}" in adrs
     assert "ADR-0000" not in adrs
     assert r"ADR-\allowbreak{}template" in adrs  # mentioned only as excluded template
     assert r"\section{ADR-0000" not in adrs

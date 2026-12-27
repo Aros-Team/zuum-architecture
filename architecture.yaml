@@ -1,6 +1,6 @@
 spec_version: "1.0.0"
-name: "Example Inventory Platform"
-description: "Minimal fictional architecture used as the starting example for this template."
+name: "Zuum"
+description: "Initial architecture-as-code model for Zuum: local-first POS, optional Zuum Cloud and electronic invoicing for Colombian restaurants."
 model:
   system: model/system.yaml
   modules: model/modules.yaml

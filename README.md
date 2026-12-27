@@ -1,23 +1,22 @@
-# Architecture Template
+# Zuum Architecture
 
-An architecture-as-code template: describe a software system in YAML and
-Markdown, validate it in CI, generate a PDF architecture document from the same
-model, and verify a real codebase against it with
+Architecture-as-code repository for **Zuum**: a local-first POS for restaurants
+and food businesses, with optional Zuum Cloud and electronic invoicing for
+Colombia. The repository describes Zuum's architecture in YAML, validates it in
+CI, generates a LaTeX/PDF architecture description from the same model and lets
+implementation repositories verify their code against it with
 [`Aros-Team/architecture-verifier-action`](https://github.com/Aros-Team/architecture-verifier-action).
 
-The model covers the system and its context (actors, external systems), layers,
-modules and relations, interface references, deployment, verifiable policy
-rules, identification conventions and Architecture Decision Records (ADRs). The
-structure follows concepts from **ISO/IEC/IEEE 42010** (stakeholders, concerns,
-architecture description, rationale) using a C4/arc42-style checklist. It is
-*inspired by* that standard and does not claim formal certification or audit
-conformance.
+The structure follows concepts from **ISO/IEC/IEEE 42010** (stakeholders,
+concerns, architecture description, rationale) using a C4/arc42-style checklist.
+It is *inspired by* that standard and does not claim formal certification or
+audit conformance.
 
-> **The seeded example is fictional.** "Example Inventory Platform" (modules
-> `orders`, `catalog`, `billing`, `notifications`, ADR-0001, sample policies
-> `EXAMPLE-ARCH-*`, sample OpenAPI and Terraform files, annotation snippets) is
-> a starting point to replace with your own architecture. See
-> [`docs/architecture-model.md`](docs/architecture-model.md#adapting-or-replacing-the-example).
+> **Initial draft.** The model reflects the first architecture decisions and
+> architectural analysis carried out in `docs/arquitectura/` of the main Zuum
+> workspace. Review `decisions/ADR-0001-stack-cliente.md` and the rest of the
+> model before treating it as an approved architecture baseline. References
+> from implementation repositories are added as those repositories exist.
 
 ## Quickstart
 
@@ -32,10 +31,10 @@ pip install -r requirements-dev.txt
 # Validate architecture.yaml, model files and semantic rules
 python scripts/validate_model.py
 
-# Run validator tests
+# Run validator and documentation tests
 pytest
 
-# Build the PDF (optional locally; outputs documentation/latex/build/architecture.pdf)
+# Build the PDF (outputs documentation/latex/build/architecture.pdf)
 python scripts/build_docs.py
 ```
 
@@ -49,25 +48,23 @@ every push and pull request.
 ```text
 architecture.yaml              Manifest: spec_version and model file paths
 model/
-  system.yaml                  System identity, actors, external systems
-  modules.yaml                 Modules, responsibilities, relations
-  layers.yaml                  Layers and ordering
-  interfaces.yaml              References to OpenAPI/AsyncAPI/gRPC contracts
-  deployment.yaml              Environments, components, Terraform path references
-  policies.yaml                Verifiable rules (strategies/inspectors)
-  identification.yaml          Optional path/import conventions for code ownership
+  system.yaml                  Zuum system identity, actors and external systems
+  modules.yaml                 Logical modules, responsibilities and relations
+  layers.yaml                  Layers: dominio, aplicacion, infraestructura, presentacion
+  interfaces.yaml              References to API/sync contracts (sources of truth stay external)
+  deployment.yaml              Environments and deployable components
+  policies.yaml                Verifiable rules (ZUUM-ARCH-001..003)
+  identification.yaml          Common exclusions; conventions can be added when implementation repos exist
 specification/
   README.md                    Schema conventions and contract notes
   schemas/*.schema.json        JSON Schemas (draft 2020-12), format v1.0.0
 decisions/
   ADR-template.md              Template for new decisions
-  ADR-0001-example.md          Example ADR (fictional)
-contracts/orders.openapi.yaml  Example interface source of truth (fictional)
-infrastructure/terraform/      Example Terraform source of truth (fictional)
+  ADR-0001-stack-cliente.md    Initial decision (Propuesto): Angular + Tauri 2 + Rust + SQLite
 verification/README.md         How this repo integrates with the verifier action
 examples/annotations/          Illustrative annotated tests (Python/TS/Java/Rust)
 docs/
-  architecture-model.md        YAML model reference, semantics, how to adapt it
+  architecture-model.md        YAML model reference, semantics, how to maintain it
   annotations.md               Annotation convention, test reports, action usage
   versioning.md                Spec/repo SemVer, compatibility, tags
   release-please.md            Releases, permissions, PDF release assets
@@ -76,12 +73,9 @@ scripts/
   validate_model.py            Manifest/model/schema/semantic validator
   build_docs.py                Generates LaTeX from the model and compiles the PDF
 documentation/                 LaTeX sources and build outputs (see docs/latex.md)
-tests/test_validate_model.py   pytest tests for the validator
+tests/                         pytest tests for validator and documentation
 requirements-dev.txt           PyYAML, jsonschema, pytest
 .github/workflows/             validate.yml, docs.yml, release-please.yml, release-assets.yml
-release-please-config.json     Release Please configuration (simple, root)
-.release-please-manifest.json  Current release version (0.1.0)
-version.txt                    Version file updated by Release Please (0.1.0)
 ```
 
 ## Sources of truth
@@ -89,18 +83,19 @@ version.txt                    Version file updated by Release Please (0.1.0)
 The model **references** authoritative artifacts; it never copies them:
 
 - OpenAPI/AsyncAPI/protobuf contracts stay authoritative; `interfaces.yaml`
-  `source` points to their file.
-- Terraform files stay authoritative; `deployment.yaml` references their path.
+  `source` points to their file once defined in the implementation repositories.
+- Terraform files stay authoritative; `deployment.yaml` references their path
+  once infrastructure exists.
 - Application source and tests stay authoritative; `identification.yaml` and
-  comment annotations map them to model IDs.
+  comment annotations map them to model IDs without imposing a folder layout.
 - ADRs in `decisions/` are the rationale; `policies.yaml` can check required
   ADR existence, status and sections.
 
 ## Integration with the verifier action
 
-Consumers run the external verifier action in their own CI. It reads this
-architecture repository as data (never executing code from it), inspects the
-consumer repository and correlates annotated tests with test reports:
+Consumer repositories run the external verifier action in their CI. It reads
+this architecture repository as data (never executing code from it), inspects
+the consumer repository and correlates annotated tests with test reports:
 
 ```yaml
 permissions:
@@ -110,7 +105,7 @@ steps:
   - run: pytest --junitxml=reports/pytest.xml
   - uses: Aros-Team/architecture-verifier-action@v0.1.0 # pin a released tag or commit SHA
     with:
-      architecture-repository: your-org/architecture-template
+      architecture-repository: Aros-Team/zuum-architecture
       architecture-ref: v0.1.0
       scope: all
       test-reports: reports/pytest.xml
@@ -120,11 +115,11 @@ steps:
 Annotate tests with comments only (no SDK):
 
 ```python
-# @architecture-module orders
-# @architecture-layer application
+# @architecture-module ventas
+# @architecture-layer dominio
 
-# @architecture-rule EXAMPLE-ARCH-002
-def test_orders_boundaries_are_covered():
+# @architecture-rule ZUUM-ARCH-002
+def test_venta_offline_se_confirma_en_sqlite():
     assert True  # replace with a real assertion
 ```
 
@@ -153,16 +148,10 @@ repository settings and the `GITHUB_TOKEN` event caveat.
 ## Documentation
 
 - [`docs/architecture-model.md`](docs/architecture-model.md): every YAML file,
-  semantic rules, spec versioning, replacing the example.
+  semantic rules, spec versioning, maintaining the Zuum model.
 - [`docs/annotations.md`](docs/annotations.md): annotations, test reports,
   action integration, limitations and security.
 - [`docs/versioning.md`](docs/versioning.md): format and repository SemVer,
   breaking changes, tags.
-- [`docs/release-please.md`](docs/release-please.md): Release Please and PDF
-  release assets.
-- [`docs/latex.md`](docs/latex.md): LaTeX documentation pipeline.
-- [`verification/README.md`](verification/README.md): verifier integration.
-- [`specification/README.md`](specification/README.md): JSON Schemas and
-  contract rules.
-- [`examples/annotations/README.md`](examples/annotations/README.md):
-  illustrative annotated tests.
+- [`docs/latex.md`](docs/latex.md): how the PDF is generated from the model.
+- [`docs/release-please.md`](docs/release-please.md): release process.

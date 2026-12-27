@@ -1,51 +1,48 @@
 schema_version: "1.0"
 rules:
-  - id: EXAMPLE-ARCH-001
-    title: Orders must not depend on Notifications
-    description: The application layer must not import infrastructure delivery modules directly.
+  - id: ZUUM-ARCH-001
+    title: "Los módulos locales de dominio no deben depender de módulos cloud"
+    description: "Ventas, catálogo y facturación deben poder operar sin Zuum Cloud; no deben importar módulos cloud directamente."
     severity: error
     verification:
       strategy: static-analysis
       inspector: module-dependencies
       params:
         forbidden:
-          - from: orders
-            to: notifications
-  - id: EXAMPLE-ARCH-002
-    title: Orders module boundaries are covered by an annotated architectural test
-    description: At least one automated test must be annotated with @architecture-rule EXAMPLE-ARCH-002 and pass.
+          - from: ventas
+            to: api-cloud
+          - from: ventas
+            to: worker-cloud
+          - from: ventas
+            to: panel-web
+          - from: catalogo
+            to: api-cloud
+          - from: catalogo
+            to: worker-cloud
+          - from: catalogo
+            to: panel-web
+          - from: facturacion
+            to: api-cloud
+          - from: facturacion
+            to: worker-cloud
+          - from: facturacion
+            to: panel-web
+  - id: ZUUM-ARCH-002
+    title: "El flujo de venta offline cuenta con una prueba arquitectónica anotada"
+    description: "Al menos una prueba automatizada debe estar anotada con @architecture-rule ZUUM-ARCH-002 y pasar en el reporte de pruebas."
     severity: error
     verification:
       strategy: test-annotation
       required: true
-  - id: EXAMPLE-ARCH-003
-    title: Domain layer must not depend on application or infrastructure layers
+  - id: ZUUM-ARCH-003
+    title: "La capa de dominio no debe depender de infraestructura ni de presentación"
     severity: error
     verification:
       strategy: static-analysis
       inspector: layers
       params:
         forbidden:
-          - from_layer: domain
-            to_layer: application
-          - from_layer: domain
-            to_layer: infrastructure
-  - id: EXAMPLE-ARCH-004
-    title: Infrastructure must not provision the example forbidden resource type
-    severity: error
-    verification:
-      strategy: static-analysis
-      inspector: terraform
-      params:
-        forbidden_resource_types:
-          - example_forbidden_resource
-  - id: EXAMPLE-ARCH-005
-    title: Local-first data ownership decision is accepted
-    description: ADR-0001 must exist and be accepted.
-    severity: warning
-    verification:
-      strategy: adr
-      inspector: adr
-      params:
-        decision: ADR-0001
-        required_status: Aceptado
+          - from_layer: dominio
+            to_layer: infraestructura
+          - from_layer: dominio
+            to_layer: presentacion

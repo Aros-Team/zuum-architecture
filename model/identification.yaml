@@ -1,29 +1,9 @@
 schema_version: "1.0"
 exclude:
+  - ".git/**"
+  - "**/.venv/**"
   - "**/node_modules/**"
   - "**/target/**"
   - "**/build/**"
   - "**/dist/**"
-modules:
-  orders:
-    paths: ["src/orders/**", "src/test/java/**/orders/**"]
-    import_prefixes: ["orders", "com.example.orders", "@/modules/orders", "crate::orders"]
-  billing:
-    paths: ["src/billing/**"]
-    import_prefixes: ["billing", "com.example.billing", "@/modules/billing", "crate::billing"]
-  catalog:
-    paths: ["src/catalog/**"]
-    import_prefixes: ["catalog", "com.example.catalog", "@/modules/catalog", "crate::catalog"]
-  notifications:
-    paths: ["src/notifications/**"]
-    import_prefixes: ["notifications", "com.example.notifications", "@/modules/notifications", "crate::notifications"]
-layers:
-  domain:
-    paths: ["src/catalog/**", "src/domain/**"]
-    import_prefixes: ["domain", "com.example.domain", "crate::domain"]
-  application:
-    paths: ["src/orders/**", "src/billing/**", "src/application/**"]
-    import_prefixes: ["application", "com.example.application", "crate::application"]
-  infrastructure:
-    paths: ["src/notifications/**", "src/infrastructure/**"]
-    import_prefixes: ["infrastructure", "com.example.infrastructure", "crate::infrastructure"]
+  - "**/architecture-report/**"

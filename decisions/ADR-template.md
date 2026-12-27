@@ -1,41 +1,43 @@
-# ADR-0000: Short decision title
+# ADR-0000: Título corto de la decisión
 
 - **Estado:** Propuesto
 - **Fecha de creación:** dd-mm-aaaa
 - **Fecha de aprobación:** pendiente
 - **Última modificación:** dd-mm-aaaa
-- **Responsable de la decisión:** Name or role
-- **Preocupaciones:** stakeholders and concerns addressed
-- **Elementos de arquitectura afectados:** modules, layers, interfaces, deployment
+- **Responsable de la decisión:** Nombre o rol
+- **Preocupaciones:** interesados y preocupaciones que atiende
+- **Elementos de arquitectura afectados:** módulos, capas, interfaces, despliegue
 
 ## Contexto
 
-Situation and background.
+Situación y antecedentes.
 
 ## Problema
 
-The concrete problem or force that requires a decision.
+Problema o fuerza concreta que obliga a decidir.
 
 ## Decisión
 
-The decision that was taken or proposed.
+Decisión tomada o propuesta.
 
 ## Alternativas consideradas
 
-### Option A - name
-Description, consequences and reason for choosing or discarding.
+### Opción A - nombre
+Descripción, consecuencias y motivo para elegirla o descartarla.
 
-### Option B - name
-Description, consequences and reason for choosing or discarding.
+### Opción B - nombre
+Descripción, consecuencias y motivo para elegirla o descartarla.
+
+Incluir también las alternativas descartadas que podrían volver a ser válidas si cambian las condiciones.
 
 ## Consecuencias
 
-Positive and negative consequences, trade-offs and follow-up actions.
+Consecuencias positivas y negativas, compromisos aceptados y seguimiento.
 
 ## Reglas o restricciones derivadas
 
-Policy rule IDs or verifiable constraints derived from this decision (for example `EXAMPLE-ARCH-001`).
+Identificadores de reglas de `model/policies.yaml` o restricciones verificables derivadas (por ejemplo `ZUUM-ARCH-001`).
 
 ## Referencias relacionadas
 
-Links, evidence, related ADRs or documents.
+Enlaces, evidencia, ADR relacionados o documentos de soporte.

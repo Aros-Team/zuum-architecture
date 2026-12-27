@@ -1,14 +1,18 @@
 schema_version: "1.0"
 layers:
-  - id: domain
-    name: Domain
+  - id: dominio
+    name: Dominio
     order: 1
-    description: Business rules and core concepts.
-  - id: application
-    name: Application
+    description: "Reglas de negocio y conceptos centrales del restaurante."
+  - id: aplicacion
+    name: Aplicación
     order: 2
-    description: Use cases and orchestration.
-  - id: infrastructure
-    name: Infrastructure
+    description: "Casos de uso, orquestación local y servicios de Zuum Cloud."
+  - id: infraestructura
+    name: Infraestructura
     order: 3
-    description: Delivery mechanisms and external adapters.
+    description: "Persistencia local, impresión, seguridad, trabajos asíncronos y adaptadores externos."
+  - id: presentacion
+    name: Presentación
+    order: 4
+    description: "Canales de usuario: panel web y, más adelante, carta digital."

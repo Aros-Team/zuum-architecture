@@ -1,32 +1,75 @@
 schema_version: "1.0"
 modules:
-  - id: catalog
-    name: Catalog
-    layer: domain
-    description: Products, prices and stock rules.
-    responsibilities: [catalogue, pricing, stock-rules]
-  - id: orders
-    name: Orders
-    layer: application
-    description: Order intake, validation and orchestration.
-    responsibilities: [order-intake, order-validation]
-  - id: billing
-    name: Billing
-    layer: application
-    description: Invoices and payment reconciliation.
-    responsibilities: [invoicing, reconciliation]
-  - id: notifications
-    name: Notifications
-    layer: infrastructure
-    description: Sends email and operational notifications.
-    responsibilities: [email-delivery]
+  - id: ventas
+    name: Ventas, mesas y caja
+    layer: dominio
+    description: "Pedidos, salón, cuentas, propinas, turnos de caja y medios de pago."
+    responsibilities: [pedidos, mesas, caja, turnos, propinas]
+  - id: catalogo
+    name: Catálogo e inventario
+    layer: dominio
+    description: "Productos, categorías, modificadores, combos, recetas, insumos y compras."
+    responsibilities: [carta, combos, inventario, recetas, compras]
+  - id: facturacion
+    name: Facturación
+    layer: aplicacion
+    description: "Documentos fiscales, firma local, cola de envío y adaptación Factus/DIAN."
+    responsibilities: [documentos-fiscales, firma-local, cola-fiscal, contabilidad-tributaria]
+  - id: sincronizacion
+    name: Sincronización
+    layer: aplicacion
+    description: "Outbox local, sincronización LAN, sincronización con Zuum Cloud y cursores por dispositivo."
+    responsibilities: [outbox, sync-lan, sync-cloud, resolucion-conflictos]
+  - id: reportes
+    name: Reportes locales
+    layer: aplicacion
+    description: "Ventas del turno, productos más vendidos, cierre de caja y exportación."
+    responsibilities: [reportes-operativos, exportacion]
+  - id: api-cloud
+    name: API Cloud
+    layer: aplicacion
+    description: "Autenticación, cuentas, planes, ingesta de sincronización y API del panel."
+    responsibilities: [auth, cuentas-planes, sync-ingest, panel-api]
+  - id: worker-cloud
+    name: Worker cloud
+    layer: infraestructura
+    description: "Trabajos asíncronos: Factus, respaldos, reintentos y tareas programadas."
+    responsibilities: [trabajos-asincronos, factus, reintentos, respaldos]
+  - id: panel-web
+    name: Panel web
+    layer: presentacion
+    description: "Panel de Zuum Cloud para cuenta, planes, consumo de Factus y configuración del negocio."
+    responsibilities: [panel-cuenta, panel-planes, panel-documentos]
+  - id: seguridad-local
+    name: Seguridad local
+    layer: infraestructura
+    description: "Emparejamiento de terminales, tokens locales, almacén de secretos y custodia del certificado digital."
+    responsibilities: [emparejamiento, vault, certificado-local]
 relations:
-  - from: orders
-    to: catalog
+  - from: ventas
+    to: catalogo
     type: depends_on
-  - from: orders
-    to: billing
+  - from: facturacion
+    to: ventas
     type: depends_on
-  - from: billing
-    to: catalog
+  - from: sincronizacion
+    to: ventas
+    type: uses
+  - from: sincronizacion
+    to: facturacion
+    type: uses
+  - from: reportes
+    to: ventas
     type: depends_on
+  - from: reportes
+    to: catalogo
+    type: depends_on
+  - from: api-cloud
+    to: sincronizacion
+    type: uses
+  - from: api-cloud
+    to: worker-cloud
+    type: uses
+  - from: panel-web
+    to: api-cloud
+    type: uses

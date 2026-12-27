@@ -1,25 +1,37 @@
 schema_version: "1.0"
 environments:
-  - id: local
-    name: Local development
-    description: Developer workstation.
+  - id: local-restaurante
+    name: Local del restaurante
+    description: "Terminales POS, nodo local, impresora y copia local; opera sin internet."
   - id: staging
     name: Staging
-    description: Pre-production validation.
-  - id: production
-    name: Production
-    description: Live environment.
+    description: "VPS de pruebas para validar despliegues e integraciones antes de producción."
+  - id: produccion
+    name: Producción
+    description: "VPS de Zuum Cloud y sitio del restaurante piloto."
 components:
-  - id: api
-    name: Inventory API
+  - id: pos-local
+    name: Aplicación POS local
+    kind: desktop-app
+    module: ventas
+    description: "Aplicación Angular + Tauri en Windows y Android con su núcleo local y SQLite."
+  - id: nucleo-local
+    name: Núcleo local
     kind: service
-    module: orders
-    description: Main HTTP service.
-  - id: worker
-    name: Notifications worker
+    module: sincronizacion
+    description: "Núcleo Rust zuum-core embebido en cada terminal; la terminal principal presta el servicio LAN."
+  - id: api-cloud
+    name: API Cloud
+    kind: service
+    module: api-cloud
+    description: "Spring Boot en el VPS de Zuum Cloud."
+  - id: worker-cloud
+    name: Worker asíncrono
     kind: worker
-    module: notifications
-    description: Processes notification jobs.
-terraform:
-  - path: infrastructure/terraform
-    description: Example Terraform root module.
+    module: worker-cloud
+    description: "Proceso de trabajos asíncronos en el VPS de Zuum Cloud."
+  - id: panel-web
+    name: Panel web
+    kind: web-app
+    module: panel-web
+    description: "SPA Angular servida por el proxy TLS."

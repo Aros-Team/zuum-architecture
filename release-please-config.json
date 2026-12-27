@@ -6,7 +6,7 @@
   "packages": {
     ".": {
       "release-type": "simple",
-      "package-name": "architecture-template",
+      "package-name": "zuum-architecture",
       "changelog-path": "CHANGELOG.md",
       "bump-minor-pre-major": true
     }

@@ -1,9 +1,14 @@
 schema_version: "1.0"
 interfaces:
-  - id: orders-api
-    name: Orders API
+  - id: api-panel
+    name: API del panel
     type: openapi
-    source: contracts/orders.openapi.yaml
-    description: HTTP contract exposed by the Orders module.
-    provider: orders
-    consumers: [billing]
+    description: "Contrato HTTP del panel de Zuum Cloud; su fuente de verdad se definirá en el repositorio de implementación."
+    provider: api-cloud
+    consumers: [panel-web]
+  - id: eventos-sync
+    name: Eventos de sincronización
+    type: other
+    description: "Contrato versionado de eventos de sincronización entre el núcleo local y la API Cloud; se definirá junto al motor de sincronización."
+    provider: sincronizacion
+    consumers: [api-cloud]

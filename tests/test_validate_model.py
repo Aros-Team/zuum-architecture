@@ -20,7 +20,7 @@ def _copy_repo(tmp_path: Path) -> Path:
     target = tmp_path / "repo"
     target.mkdir()
     shutil.copy2(REPO_ROOT / "architecture.yaml", target / "architecture.yaml")
-    for name in ("model", "decisions", "contracts", "infrastructure"):
+    for name in ("model", "decisions"):
         shutil.copytree(REPO_ROOT / name, target / name)
     shutil.copytree(REPO_ROOT / "specification" / "schemas", target / "specification" / "schemas")
     return target
@@ -181,55 +181,55 @@ def test_missing_model_file_fails(tmp_path):
         (
             "model/modules.yaml",
             lambda d: d["modules"].append(
-                {"id": "orders", "name": "Duplicate", "layer": "application"}
+                {"id": "ventas", "name": "Duplicate", "layer": "dominio"}
             ),
-            "duplicate id 'orders'",
+            "duplicate id 'ventas'",
         ),
         (
             "model/layers.yaml",
-            lambda d: d["layers"].append({"id": "domain", "name": "Duplicate", "order": 4}),
-            "duplicate id 'domain'",
+            lambda d: d["layers"].append({"id": "dominio", "name": "Duplicate", "order": 4}),
+            "duplicate id 'dominio'",
         ),
         (
             "model/policies.yaml",
             lambda d: d["rules"].append(
                 {
-                    "id": "EXAMPLE-ARCH-001",
+                    "id": "ZUUM-ARCH-001",
                     "title": "Duplicate",
                     "severity": "info",
                     "verification": {"strategy": "test-annotation"},
                 }
             ),
-            "duplicate id 'EXAMPLE-ARCH-001'",
+            "duplicate id 'ZUUM-ARCH-001'",
         ),
         (
             "model/system.yaml",
-            lambda d: d["context"]["actors"].append({"id": "customer", "name": "Duplicate"}),
-            "duplicate id 'customer'",
+            lambda d: d["context"]["actors"].append({"id": "personal-local", "name": "Duplicate"}),
+            "duplicate id 'personal-local'",
         ),
         (
             "model/system.yaml",
             lambda d: d["context"]["external_systems"].append(
-                {"id": "email-service", "name": "Duplicate"}
+                {"id": "factus", "name": "Duplicate"}
             ),
-            "duplicate id 'email-service'",
+            "duplicate id 'factus'",
         ),
         (
             "model/interfaces.yaml",
             lambda d: d["interfaces"].append(
-                {"id": "orders-api", "name": "Duplicate", "type": "other"}
+                {"id": "api-panel", "name": "Duplicate", "type": "other"}
             ),
-            "duplicate id 'orders-api'",
+            "duplicate id 'api-panel'",
         ),
         (
             "model/deployment.yaml",
-            lambda d: d["environments"].append({"id": "production", "name": "Duplicate"}),
-            "duplicate id 'production'",
+            lambda d: d["environments"].append({"id": "produccion", "name": "Duplicate"}),
+            "duplicate id 'produccion'",
         ),
         (
             "model/deployment.yaml",
-            lambda d: d["components"].append({"id": "api", "name": "Duplicate", "kind": "service"}),
-            "duplicate id 'api'",
+            lambda d: d["components"].append({"id": "pos-local", "name": "Duplicate", "kind": "service"}),
+            "duplicate id 'pos-local'",
         ),
     ],
 )
@@ -273,12 +273,12 @@ def test_duplicate_ids_are_detected(tmp_path, rel_path, mutator, expected_snippe
         ),
         (
             "model/identification.yaml",
-            lambda d: d["modules"].update({"ghost": {"paths": ["src/ghost/**"]}}),
+            lambda d: d.setdefault("modules", {}).update({"ghost": {"paths": ["src/ghost/**"]}}),
             "mapping 'ghost'",
         ),
         (
             "model/identification.yaml",
-            lambda d: d["layers"].update({"ghost": {"paths": ["src/ghost/**"]}}),
+            lambda d: d.setdefault("layers", {}).update({"ghost": {"paths": ["src/ghost/**"]}}),
             "mapping 'ghost'",
         ),
     ],
@@ -305,7 +305,7 @@ def test_terraform_path_checks(tmp_path, terraform_path, expected):
     repo = _copy_repo(tmp_path)
     _edit_yaml(
         repo / "model" / "deployment.yaml",
-        lambda d: d["terraform"][0].update({"path": terraform_path}),
+        lambda d: d.update({"terraform": [{"path": terraform_path}]}),
     )
 
     result = validate_model.validate_repository(repo)
@@ -340,7 +340,24 @@ def test_interface_source_must_be_relative(tmp_path):
 
 def test_missing_adr_is_detected(tmp_path):
     repo = _copy_repo(tmp_path)
-    (repo / "decisions" / "ADR-0001-example.md").unlink()
+
+    def add_adr_rule(data):
+        data["rules"].append(
+            {
+                "id": "ZUUM-ARCH-004",
+                "title": "ADR recordado",
+                "severity": "warning",
+                "verification": {
+                    "strategy": "adr",
+                    "inspector": "adr",
+                    "params": {"decision": "ADR-0001"},
+                },
+            }
+        )
+        return data
+
+    _edit_yaml(repo / "model" / "policies.yaml", add_adr_rule)
+    (repo / "decisions" / "ADR-0001-stack-cliente.md").unlink()
 
     result = validate_model.validate_repository(repo)
 
@@ -351,11 +368,18 @@ def test_missing_adr_is_detected(tmp_path):
 def test_adr_rule_requires_decision_param(tmp_path):
     repo = _copy_repo(tmp_path)
 
-    def drop_decision(data):
-        data["rules"][-1]["verification"]["params"].pop("decision")
+    def add_bad_adr_rule(data):
+        data["rules"].append(
+            {
+                "id": "ZUUM-ARCH-004",
+                "title": "ADR sin decision",
+                "severity": "warning",
+                "verification": {"strategy": "adr", "inspector": "adr", "params": {}},
+            }
+        )
         return data
 
-    _edit_yaml(repo / "model" / "policies.yaml", drop_decision)
+    _edit_yaml(repo / "model" / "policies.yaml", add_bad_adr_rule)
 
     result = validate_model.validate_repository(repo)
 
@@ -432,8 +456,30 @@ def test_policy_parameter_semantics_are_validated(tmp_path):
     def mutate(policies):
         policies["rules"][0]["verification"]["params"]["forbidden"][0]["to"] = "ghost-module"
         policies["rules"][2]["verification"]["params"]["forbidden"][0]["from_layer"] = "ghost-layer"
-        policies["rules"][3]["verification"]["params"]["forbidden_resource_types"] = []
-        policies["rules"][4]["verification"]["params"]["required_status"] = ""
+        policies["rules"].append(
+            {
+                "id": "ZUUM-ARCH-004",
+                "title": "Terraform vacio",
+                "severity": "error",
+                "verification": {
+                    "strategy": "static-analysis",
+                    "inspector": "terraform",
+                    "params": {"forbidden_resource_types": []},
+                },
+            }
+        )
+        policies["rules"].append(
+            {
+                "id": "ZUUM-ARCH-005",
+                "title": "ADR con estado invalido",
+                "severity": "warning",
+                "verification": {
+                    "strategy": "adr",
+                    "inspector": "adr",
+                    "params": {"decision": "ADR-0001", "required_status": ""},
+                },
+            }
+        )
 
     _edit_yaml(repo / "model" / "policies.yaml", mutate)
     result = validate_model.validate_repository(repo)
@@ -448,7 +494,24 @@ def test_policy_parameter_semantics_are_validated(tmp_path):
 
 def test_adr_heading_requires_colon_and_title(tmp_path):
     repo = _copy_repo(tmp_path)
-    adr = repo / "decisions" / "ADR-0001-example.md"
+
+    def add_adr_rule(data):
+        data["rules"].append(
+            {
+                "id": "ZUUM-ARCH-004",
+                "title": "ADR recordado",
+                "severity": "warning",
+                "verification": {
+                    "strategy": "adr",
+                    "inspector": "adr",
+                    "params": {"decision": "ADR-0001"},
+                },
+            }
+        )
+        return data
+
+    _edit_yaml(repo / "model" / "policies.yaml", add_adr_rule)
+    adr = repo / "decisions" / "ADR-0001-stack-cliente.md"
     text = adr.read_text(encoding="utf-8").replace("# ADR-0001:", "# ADR-0001", 1)
     adr.write_text(text, encoding="utf-8")
 

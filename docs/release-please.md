@@ -8,7 +8,7 @@ to published releases.
 
 | File | Role |
 | --- | --- |
-| `release-please-config.json` | Release Please configuration: `release-type: simple`, package `architecture-template`, `bump-minor-pre-major: true`, `include-component-in-tag: false`, changelog path `CHANGELOG.md`. |
+| `release-please-config.json` | Release Please configuration: `release-type: simple`, package `zuum-architecture`, `bump-minor-pre-major: true`, `include-component-in-tag: false`, changelog path `CHANGELOG.md`. |
 | `.release-please-manifest.json` | Current released version for the root package (`0.1.0`). |
 | `version.txt` | Version file updated by the `simple` release type; starts at `0.1.0`. |
 | `.github/workflows/release-please.yml` | Runs Release Please on pushes to `main` (and `workflow_dispatch`). |

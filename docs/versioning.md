@@ -91,7 +91,7 @@ with the `simple` release type:
 - `.release-please-manifest.json` records the current version (`0.1.0`).
 - `version.txt` holds the version updated by Release Please.
 - `release-please-config.json` configures the package
-  (`package-name: architecture-template`, `bump-minor-pre-major: true`,
+  (`package-name: zuum-architecture`, `bump-minor-pre-major: true`,
   `include-component-in-tag: false`).
 - `.github/workflows/release-please.yml` runs on pushes to `main`.
 
@@ -122,7 +122,7 @@ the GitHub token caveat.
 
   ```yaml
   with:
-    architecture-repository: your-org/architecture-template
+    architecture-repository: Aros-Team/zuum-architecture
     architecture-ref: v0.1.0
   ```
 

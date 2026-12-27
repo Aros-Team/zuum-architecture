@@ -285,7 +285,7 @@ release workflow installation lists (`.github/workflows/docs.yml` and
   chapters with `\label`/`\ref`. Build labels are emitted even for empty models
   so cross-references never dangle.
 - A successful compile is checked for overfull boxes and the build prints a
-  warning if any are found; no overfull boxes are expected for the seeded model.
+  warning if any are found; no overfull boxes are expected for the current Zuum model.
   Inspect `documentation/latex/build/main.log` for details.
 
 ## CI and release behavior

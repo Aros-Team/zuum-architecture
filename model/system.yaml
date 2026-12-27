@@ -1,19 +1,28 @@
 schema_version: "1.0"
-id: inventory-platform
-name: Example Inventory Platform
-description: Fictional inventory and ordering platform used to demonstrate the template.
+id: zuum
+name: Zuum
+description: "Sistema de gestión para negocios gastronómicos: POS local-first, Zuum Cloud opcional y facturación electrónica."
 context:
   actors:
-    - id: warehouse-operator
-      name: Warehouse operator
-      description: Manages stock and order fulfilment.
-    - id: customer
-      name: Customer
-      description: Browses the catalogue and places orders.
+    - id: dueno-administrador
+      name: Dueño o administrador
+      description: "Configura el negocio, usuarios, catálogo, planes y facturación; usa el panel web cuando contrata Zuum Cloud."
+    - id: personal-local
+      name: Personal del local
+      description: "Cajero, mesero y cocina: opera ventas, mesas, caja, turnos y comandas desde el POS."
+    - id: cliente-negocio
+      name: Cliente del negocio
+      description: "Recibe ticket o factura; la carta por QR queda para una fase posterior."
   external_systems:
-    - id: payment-gateway
-      name: Payment gateway
-      description: Processes customer payments.
-    - id: email-service
-      name: Email service
-      description: Sends order notifications.
+    - id: factus
+      name: Factus
+      description: "Proveedor de facturación electrónica por defecto; valida documentos ante la DIAN."
+    - id: dian
+      name: DIAN
+      description: "Autoridad tributaria que recibe y valida documentos electrónicos en la ruta nativa."
+    - id: psp
+      name: PSP
+      description: "Pasarela de pagos para planes y paquetes de Factus con reparto entre Factus y Zuum."
+    - id: proveedor-certificado
+      name: Proveedor de certificado digital
+      description: "Emite el certificado usado por el negocio en la ruta nativa DIAN."
