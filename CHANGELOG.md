@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/Aros-Team/zuum-architecture/compare/v0.3.0...v0.3.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* publish PDF assets automatically in release workflow ([2180594](https://github.com/Aros-Team/zuum-architecture/commit/2180594bacd6921fa9f72d1597f7ee5d34ac2140))
+
 ## [0.3.0](https://github.com/Aros-Team/zuum-architecture/compare/v0.2.0...v0.3.0) (2026-12-27)
 
 
