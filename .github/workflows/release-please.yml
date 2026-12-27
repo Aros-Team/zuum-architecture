@@ -12,12 +12,77 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - name: Run Release Please
+        id: release
         uses: googleapis/release-please-action@v4
         with:
-          # Use RELEASE_PLEASE_TOKEN (PAT or GitHub App token) when releases must
-          # trigger the release-assets workflow; see docs/release-please.md.
+          # A personal access token or GitHub App token is optional here; the
+          # PDF assets are built and uploaded in the same workflow run as the
+          # release, so they do not depend on release-event workflow triggers.
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+  publish-pdf:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python -m pip install pyyaml
+
+      - name: Install LuaLaTeX toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            latexmk \
+            biber \
+            texlive-luatex \
+            texlive-bibtex-extra \
+            texlive-latex-extra \
+            texlive-pictures \
+            texlive-plain-generic \
+            texlive-lang-spanish \
+            texlive-fonts-recommended \
+            lmodern \
+            fonts-lmodern \
+            fonts-texgyre
+
+      - name: Build PDF
+        run: python scripts/build_docs.py
+
+      - name: Prepare release assets
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          test -s documentation/latex/build/architecture.pdf
+          assets="${RUNNER_TEMP}/release-assets"
+          mkdir -p "${assets}"
+          cp documentation/latex/build/architecture.pdf "${assets}/architecture.pdf"
+          cp documentation/latex/build/architecture.pdf "${assets}/architecture-${TAG}.pdf"
+
+      - name: Upload PDF assets to GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          gh release upload "${TAG}" \
+            "${RUNNER_TEMP}/release-assets/architecture.pdf" \
+            "${RUNNER_TEMP}/release-assets/architecture-${TAG}.pdf" \
+            --clobber
